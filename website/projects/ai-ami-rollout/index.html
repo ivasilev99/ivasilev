@@ -120,14 +120,14 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>Ticket to rollout, with a human in the middle</h2></figcaption>
-        <div class="dg dg-ami" data-edges="jr>lf,lf>pr,pr>ib,ib>as,as>ck" data-edges-narrow="jr>lf,lf>pr,pr>ib,ib>as,as>ck">
+        <div class="dg dg-steps dg-ami" data-edges="jr>lf,lf>pr,pr>ib,ib>as,as>ck" data-edges-narrow="jr>lf,lf>pr,pr>ib,ib>as,as>ck">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n" data-node="jr" style="grid-area:jr"><span class="chip"><img src="../../assets/icons/jira.svg" alt=""></span><span class="t"><b>Jira ticket</b><small>SM-412</small></span></div>
-          <div class="n" data-node="lf" style="grid-area:lf"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg></span><span class="t"><b>Langflow agent</b><small>Drafts the change</small></span></div>
-          <div class="n n-hub" data-node="pr" style="grid-area:pr"><span class="chip"><img src="../../assets/icons/github.svg" alt=""></span><span class="t"><b>Pull request</b><small>Reviewed by me</small></span></div>
-          <div class="n" data-node="ib" style="grid-area:ib"><span class="chip"><img src="../../assets/icons/aws-ec2.svg" alt=""></span><span class="t"><b>EC2 Image Builder</b><small>New AMI, tested</small></span></div>
-          <div class="n" data-node="as" style="grid-area:as"><span class="chip"><img src="../../assets/icons/aws.svg" alt=""></span><span class="t"><b>ASG refresh</b><small>In batches</small></span></div>
-          <div class="n" data-node="ck" style="grid-area:ck"><span class="chip"><img src="../../assets/icons/prometheus.svg" alt=""></span><span class="t"><b>Health check</b><small>up == 1</small></span></div>
+          <div class="n" data-node="jr" data-step="1" style="grid-area:jr"><span class="chip"><img src="../../assets/icons/jira.svg" alt=""></span><span class="t"><b>Jira ticket</b><small>SM-412</small></span></div>
+          <div class="n" data-node="lf" data-step="2" style="grid-area:lf"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg></span><span class="t"><b>Langflow agent</b><small>Drafts the change</small></span></div>
+          <div class="n n-hub" data-node="pr" data-step="3" style="grid-area:pr"><span class="chip"><img src="../../assets/icons/github.svg" alt=""></span><span class="t"><b>Pull request</b><small>Reviewed by me</small></span><span class="n-tag"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>I approve</span></div>
+          <div class="n" data-node="ib" data-step="4" style="grid-area:ib"><span class="chip"><img src="../../assets/icons/aws-ec2.svg" alt=""></span><span class="t"><b>EC2 Image Builder</b><small>New AMI, tested</small></span></div>
+          <div class="n" data-node="as" data-step="5" style="grid-area:as"><span class="chip"><img src="../../assets/icons/aws.svg" alt=""></span><span class="t"><b>ASG refresh</b><small>In batches</small></span></div>
+          <div class="n" data-node="ck" data-step="6" style="grid-area:ck"><span class="chip"><img src="../../assets/icons/prometheus.svg" alt=""></span><span class="t"><b>Health check</b><small>up == 1</small></span></div>
         </div>
       </figure>
 
@@ -139,12 +139,12 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li>The agent reads the Jira ticket and signs in through AWS SSO.</li>
-          <li>It checks existing AMIs by their package tags, so it never rebuilds an image that already exists.</li>
-          <li>It edits only the requested version pins, checks the diff and opens a pull request.</li>
-          <li>I review and merge. EC2 Image Builder builds the new AMI and tests that services start and exporters answer.</li>
-          <li>The agent updates the Auto Scaling image pins and starts an instance refresh in batches.</li>
-          <li>Prometheus confirms every target is back, and the agent reports requested versus actual versions.</li>
+          <li data-step="1">The agent reads the Jira ticket and signs in through AWS SSO.</li>
+          <li data-step="2">It checks existing AMIs by their package tags, so it never rebuilds an image that already exists.</li>
+          <li data-step="3">It edits only the requested version pins, checks the diff and opens a pull request.</li>
+          <li data-step="4">I review and merge. EC2 Image Builder builds the new AMI and tests that services start and exporters answer.</li>
+          <li data-step="5">The agent updates the Auto Scaling image pins and starts an instance refresh in batches.</li>
+          <li data-step="6">Prometheus confirms every target is back, and the agent reports requested versus actual versions.</li>
         </ol>
         <p class="callout"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg><span><b>Guardrails.</b> The agent never touches unrelated config, never guesses a match, and nothing reaches production without my explicit yes.</span></p>
       </section>

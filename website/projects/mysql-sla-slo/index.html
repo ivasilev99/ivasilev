@@ -120,13 +120,13 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>From a Bash check to an SLO panel</h2></figcaption>
-        <div class="dg dg-sla" data-edges="my>bc,bc>ne,ne>pm,pm>gf" data-edges-narrow="my>bc,bc>ne,ne>pm,pm>gf">
+        <div class="dg dg-steps dg-sla" data-edges="my>bc,bc>ne,ne>pm,pm>gf" data-edges-narrow="my>bc,bc>ne,ne>pm,pm>gf">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n" data-node="my" style="grid-area:my"><span class="chip"><img src="../../assets/icons/mysql.svg" alt=""></span><span class="t"><b>MySQL</b><small>Behind ProxySQL</small></span></div>
-          <div class="n" data-node="bc" style="grid-area:bc"><span class="chip"><img src="../../assets/icons/bash.svg" alt=""></span><span class="t"><b>Bash collectors</b><small>Uptime checks</small></span></div>
-          <div class="n" data-node="ne" style="grid-area:ne"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>Node exporter</b><small>Textfile collector</small></span></div>
-          <div class="n n-hub" data-node="pm" style="grid-area:pm"><span class="chip"><img src="../../assets/icons/prometheus.svg" alt=""></span><span class="t"><b>Prometheus</b><small>Scrapes and stores</small></span></div>
-          <div class="n" data-node="gf" style="grid-area:gf"><span class="chip"><img src="../../assets/icons/grafana.svg" alt=""></span><span class="t"><b>Grafana</b><small>SLA and SLO view</small></span></div>
+          <div class="n" data-node="my" data-step="2" style="grid-area:my"><span class="chip"><img src="../../assets/icons/mysql.svg" alt=""></span><span class="t"><b>MySQL</b><small>Behind ProxySQL</small></span></div>
+          <div class="n" data-node="bc" data-step="2" style="grid-area:bc"><span class="chip"><img src="../../assets/icons/bash.svg" alt=""></span><span class="t"><b>Bash collectors</b><small>Uptime checks</small></span></div>
+          <div class="n" data-node="ne" data-step="3" style="grid-area:ne"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>Node exporter</b><small>Textfile collector</small></span></div>
+          <div class="n n-hub" data-node="pm" data-step="3" style="grid-area:pm"><span class="chip"><img src="../../assets/icons/prometheus.svg" alt=""></span><span class="t"><b>Prometheus</b><small>Scrapes and stores</small></span></div>
+          <div class="n" data-node="gf" data-step="4" style="grid-area:gf"><span class="chip"><img src="../../assets/icons/grafana.svg" alt=""></span><span class="t"><b>Grafana</b><small>SLA and SLO view</small></span></div>
         </div>
       </figure>
 
@@ -138,10 +138,10 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li>Defined the SLA and SLO targets for uptime.</li>
-          <li>Wrote Bash collectors that check MySQL and ProxySQL and write the results as metrics.</li>
-          <li>Node exporter picks them up through its textfile collector, so Prometheus scrapes them with everything else.</li>
-          <li>Built Grafana dashboards that show availability against the target.</li>
+          <li data-step="1">Defined the SLA and SLO targets for uptime.</li>
+          <li data-step="2">Wrote Bash collectors that check MySQL and ProxySQL and write the results as metrics.</li>
+          <li data-step="3">Node exporter picks them up through its textfile collector, so Prometheus scrapes them with everything else.</li>
+          <li data-step="4">Built Grafana dashboards that show availability against the target.</li>
         </ol>
       </section>
 

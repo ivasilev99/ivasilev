@@ -120,13 +120,13 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>Every job, every state</h2></figcaption>
-        <div class="dg dg-vbr" data-edges="vb>ck,ck>zb,zb>al" data-edges-narrow="vb>ck,ck>zb,zb>al">
+        <div class="dg dg-steps dg-vbr" data-edges="vb>ck,ck>zb,zb>al" data-edges-narrow="vb>ck,ck>zb,zb>al">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n" data-node="vb" style="grid-area:vb"><span class="chip"><img src="../../assets/icons/veeam.svg" alt=""></span><span class="t"><b>Veeam B&amp;R server</b><small>Backup jobs</small></span></div>
-          <div class="n" data-node="ck" style="grid-area:ck"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="t"><b>Job checks</b><small>State of every job</small></span></div>
-          <div class="n n-hub" data-node="zb" style="grid-area:zb"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>Zabbix</b><small>Triggers per state</small></span></div>
-          <div class="n" data-node="al" style="grid-area:al"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="t"><b>Alerts</b><small>Failed or stuck jobs</small></span></div>
-          <ul class="dg-states" style="grid-area:nt" aria-label="Job states tracked"><li class="st-ok">Success</li><li class="st-run">Running</li><li class="st-warn">Warning</li><li class="st-fail">Failed</li></ul>
+          <div class="n" data-node="vb" data-step="1" style="grid-area:vb"><span class="chip"><img src="../../assets/icons/veeam.svg" alt=""></span><span class="t"><b>Veeam B&amp;R server</b><small>Backup jobs</small></span></div>
+          <div class="n" data-node="ck" data-step="2" style="grid-area:ck"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="t"><b>Job checks</b><small>State of every job</small></span></div>
+          <div class="n n-hub" data-node="zb" data-step="4" style="grid-area:zb"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>Zabbix</b><small>Triggers per state</small></span></div>
+          <div class="n" data-node="al" data-step="4" style="grid-area:al"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="t"><b>Alerts</b><small>Failed or stuck jobs</small></span></div>
+          <ul class="dg-states" data-node="nt" data-step="3" style="grid-area:nt" aria-label="Job states tracked"><li class="st-ok">Success</li><li class="st-run">Running</li><li class="st-warn">Warning</li><li class="st-fail">Failed</li></ul>
         </div>
       </figure>
 
@@ -138,10 +138,10 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li>Monitored the Veeam backup server itself, so we knew it was up and its services were running.</li>
-          <li>Tracked every backup job and its last result: success, warning or failed.</li>
-          <li>Flagged jobs that were still running long after they should have finished.</li>
-          <li>Added triggers per state, so a failed or stuck job raises an alert instead of waiting to be found.</li>
+          <li data-step="1">Monitored the Veeam backup server itself, so we knew it was up and its services were running.</li>
+          <li data-step="2">Tracked every backup job and its last result: success, warning or failed.</li>
+          <li data-step="3">Flagged jobs that were still running long after they should have finished.</li>
+          <li data-step="4">Added triggers per state, so a failed or stuck job raises an alert instead of waiting to be found.</li>
         </ol>
       </section>
 

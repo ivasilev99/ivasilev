@@ -120,14 +120,14 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>Ship on green, undo on red</h2></figcaption>
-        <div class="dg dg-ci" data-edges="gh>rn,rn>ts,ts>dp,dp>sd,sd>rb" data-edges-narrow="gh>rn,rn>ts,ts>dp,dp>sd,sd>rb">
+        <div class="dg dg-steps dg-ci" data-edges="gh>rn,rn>ts,ts>dp,dp>sd,sd>rb" data-edges-narrow="gh>rn,rn>ts,ts>dp,dp>sd,sd>rb">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n" data-node="gh" style="grid-area:gh"><span class="chip"><img src="../../assets/icons/github.svg" alt=""></span><span class="t"><b>git push</b><small>main branch</small></span></div>
-          <div class="n n-hub" data-node="rn" style="grid-area:rn"><span class="chip"><img src="../../assets/icons/github-actions.svg" alt=""></span><span class="t"><b>Self-hosted runner</b><small>GitHub Actions</small></span></div>
-          <div class="n" data-node="ts" style="grid-area:ts"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="t"><b>Maven tests</b><small>Testcontainers</small></span></div>
-          <div class="n" data-node="dp" style="grid-area:dp"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>Ship the JAR</b><small>SSH and SCP</small></span></div>
-          <div class="n" data-node="sd" style="grid-area:sd"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>systemd restart</b><small>Health check</small></span></div>
-          <div class="n" data-node="rb" style="grid-area:rb"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></span><span class="t"><b>Rollback</b><small>Previous JAR</small></span></div>
+          <div class="n" data-node="gh" data-step="1" style="grid-area:gh"><span class="chip"><img src="../../assets/icons/github.svg" alt=""></span><span class="t"><b>git push</b><small>main branch</small></span></div>
+          <div class="n n-hub" data-node="rn" data-step="1" style="grid-area:rn"><span class="chip"><img src="../../assets/icons/github-actions.svg" alt=""></span><span class="t"><b>Self-hosted runner</b><small>GitHub Actions</small></span></div>
+          <div class="n" data-node="ts" data-step="2" style="grid-area:ts"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="t"><b>Maven tests</b><small>Testcontainers</small></span></div>
+          <div class="n" data-node="dp" data-step="3" style="grid-area:dp"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>Ship the JAR</b><small>SSH and SCP</small></span></div>
+          <div class="n" data-node="sd" data-step="4" style="grid-area:sd"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>systemd restart</b><small>Health check</small></span></div>
+          <div class="n" data-node="rb" data-step="5" style="grid-area:rb"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></span><span class="t"><b>Rollback</b><small>Previous JAR</small></span></div>
         </div>
       </figure>
 
@@ -139,12 +139,12 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li>GitHub Actions jobs run on my own self-hosted runners.</li>
-          <li>Maven builds the app and runs the tests, with Testcontainers starting real databases.</li>
-          <li>Only a green build ships: the JAR goes to the server over SCP.</li>
-          <li>systemd restarts the service and a health check confirms it is up.</li>
-          <li>If the check fails, the previous JAR is put back.</li>
-          <li>Docker Compose runs the supporting stacks: PostgreSQL, Redis, Keycloak and monitoring.</li>
+          <li data-step="1">GitHub Actions jobs run on my own self-hosted runners.</li>
+          <li data-step="2">Maven builds the app and runs the tests, with Testcontainers starting real databases.</li>
+          <li data-step="3">Only a green build ships: the JAR goes to the server over SCP.</li>
+          <li data-step="4">systemd restarts the service and a health check confirms it is up.</li>
+          <li data-step="5">If the check fails, the previous JAR is put back.</li>
+          <li data-step="6">Docker Compose runs the supporting stacks: PostgreSQL, Redis, Keycloak and monitoring.</li>
         </ol>
       </section>
 

@@ -28,25 +28,39 @@
     return o;
   }
   function edgePath(a, b) {
-    var x1, y1, x2, y2, d, k;
+    var x1, y1, x2, y2, d, k, dx = 0, dy = 0;
     if (b.l >= a.r - 2) {
       y1 = clamp(b.cy, a.t + 14, a.b - 14); y2 = clamp(a.cy, b.t + 14, b.b - 14);
       x1 = a.r; x2 = b.l; k = (x2 - x1) / 2;
       d = 'M' + x1 + ' ' + y1 + 'C' + (x1 + k) + ' ' + y1 + ' ' + (x2 - k) + ' ' + y2 + ' ' + x2 + ' ' + y2;
+      dx = 1;
     } else if (b.r <= a.l + 2) {
       y1 = clamp(b.cy, a.t + 14, a.b - 14); y2 = clamp(a.cy, b.t + 14, b.b - 14);
       x1 = a.l; x2 = b.r; k = (x1 - x2) / 2;
       d = 'M' + x1 + ' ' + y1 + 'C' + (x1 - k) + ' ' + y1 + ' ' + (x2 + k) + ' ' + y2 + ' ' + x2 + ' ' + y2;
+      dx = -1;
     } else if (b.t >= a.b - 2) {
       x1 = clamp(b.cx, a.l + 18, a.r - 18); x2 = clamp(a.cx, b.l + 18, b.r - 18);
       y1 = a.b; y2 = b.t; k = (y2 - y1) / 2;
       d = 'M' + x1 + ' ' + y1 + 'C' + x1 + ' ' + (y1 + k) + ' ' + x2 + ' ' + (y2 - k) + ' ' + x2 + ' ' + y2;
+      dy = 1;
     } else {
       x1 = clamp(b.cx, a.l + 18, a.r - 18); x2 = clamp(a.cx, b.l + 18, b.r - 18);
       y1 = a.t; y2 = b.b; k = (y1 - y2) / 2;
       d = 'M' + x1 + ' ' + y1 + 'C' + x1 + ' ' + (y1 - k) + ' ' + x2 + ' ' + (y2 + k) + ' ' + x2 + ' ' + y2;
+      dy = -1;
     }
-    return { d: d, x: x2, y: y2 };
+    return { d: d, x1: x1, y1: y1, x: x2, y: y2, dx: dx, dy: dy };
+  }
+  /* Arrowhead with its tip on the target's edge, pointing along (dx, dy) */
+  function arrow(p) {
+    var L = 7, W = 4.5, bx = p.x - p.dx * L, by = p.y - p.dy * L;
+    return 'M' + (bx - p.dy * W) + ' ' + (by + p.dx * W) + 'L' + p.x + ' ' + p.y + 'L' + (bx + p.dy * W) + ' ' + (by - p.dx * W) + 'Z';
+  }
+  function el(name, attrs) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
   }
   function draw(dg) {
     var svg = dg.querySelector('.wires');
@@ -62,16 +76,31 @@
       var B = dg.querySelector('[data-node="' + ids[1] + '"]');
       if (!A || !B) return;
       var p = edgePath(rel(A, box), rel(B, box));
-      ['w', 'f'].forEach(function (c) {
-        var path = document.createElementNS(NS, 'path');
-        path.setAttribute('d', p.d); path.setAttribute('class', c);
-        svg.appendChild(path);
-      });
-      var dot = document.createElementNS(NS, 'circle');
-      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); dot.setAttribute('r', 3);
-      dot.setAttribute('class', 'end');
-      svg.appendChild(dot);
+      var g = el('g', { 'class': 'e', 'data-a': ids[0], 'data-b': ids[1] });
+      g.appendChild(el('path', { d: p.d, 'class': 'w' }));
+      g.appendChild(el('path', { d: p.d, 'class': 'f' }));
+      g.appendChild(el('circle', { cx: p.x1, cy: p.y1, r: 2.5, 'class': 'start' }));
+      g.appendChild(el('path', { d: arrow(p), 'class': 'end' }));
+      svg.appendChild(g);
     });
+  }
+  /* Lights up nodes (and their wires) plus the matching "How I did it" step */
+  var steps = document.querySelector('ol.steps');
+  function light(dg, ids, step) {
+    var on = ids.length > 0;
+    dg.classList.toggle('has-hot', on);
+    [].forEach.call(dg.querySelectorAll('.wires .e'), function (g) {
+      g.classList.toggle('hot', ids.indexOf(g.getAttribute('data-a')) >= 0 || ids.indexOf(g.getAttribute('data-b')) >= 0);
+    });
+    [].forEach.call(dg.querySelectorAll('[data-node]'), function (n) {
+      n.classList.toggle('lit', ids.indexOf(n.getAttribute('data-node')) >= 0);
+    });
+    if (steps) [].forEach.call(steps.children, function (li) {
+      li.classList.toggle('lit', !!step && li.getAttribute('data-step') === step);
+    });
+  }
+  function nodesOfStep(dg, step) {
+    return [].map.call(dg.querySelectorAll('[data-step="' + step + '"]'), function (n) { return n.getAttribute('data-node'); });
   }
   var dgs = [].slice.call(document.querySelectorAll('.dg'));
   function drawAll() { dgs.forEach(draw); }
@@ -80,6 +109,23 @@
     dgs.forEach(function (d) { ro.observe(d); });
   } else {
     window.addEventListener('resize', drawAll);
+  }
+  dgs.forEach(function (dg) {
+    dg.addEventListener('mouseover', function (e) {
+      var n = e.target.closest('[data-node]');
+      if (!n || !dg.contains(n)) return light(dg, [], null);
+      var step = n.getAttribute('data-step');
+      light(dg, step ? nodesOfStep(dg, step) : [n.getAttribute('data-node')], step);
+    });
+    dg.addEventListener('mouseleave', function () { light(dg, [], null); });
+  });
+  var stepDg = document.querySelector('.dg-steps');
+  if (steps && stepDg) {
+    steps.addEventListener('mouseover', function (e) {
+      var li = e.target.closest('li[data-step]');
+      if (li) light(stepDg, nodesOfStep(stepDg, li.getAttribute('data-step')), li.getAttribute('data-step'));
+    });
+    steps.addEventListener('mouseleave', function () { light(stepDg, [], null); });
   }
   drawAll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);

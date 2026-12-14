@@ -120,14 +120,14 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>Ads stop at my DNS, wherever I am</h2></figcaption>
-        <div class="dg dg-dns" data-edges="ph>wg,wg>pi,pi>bl,pi>up" data-edges-narrow="ph>wg,wg>pi,pi>bl,pi>up">
+        <div class="dg dg-steps dg-dns" data-edges="ph>wg,wg>pi,pi>bl,pi>up" data-edges-narrow="ph>wg,wg>pi,pi>bl,pi>up">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n" data-node="ph" style="grid-area:ph"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="t"><b>Phone</b><small>Any network</small></span></div>
-          <div class="n" data-node="wg" style="grid-area:wg"><span class="chip"><img src="../../assets/icons/wireguard.svg" alt=""></span><span class="t"><b>WireGuard</b><small>Encrypted tunnel home</small></span></div>
-          <div class="n n-hub" data-node="pi" style="grid-area:pi"><span class="chip"><img src="../../assets/icons/pihole.svg" alt=""></span><span class="t"><b>Pi-hole</b><small>Answers every DNS query</small></span></div>
-          <div class="n" data-node="bl" style="grid-area:bl"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg></span><span class="t"><b>Blocklists</b><small>Ads, trackers, malware</small></span></div>
-          <div class="n" data-node="up" style="grid-area:up"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="t"><b>Upstream DNS</b><small>Allowed names only</small></span></div>
-          <p class="dg-note" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>Split tunnel: only DNS goes home</p>
+          <div class="n" data-node="ph" data-step="6" style="grid-area:ph"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="t"><b>Phone</b><small>Any network</small></span></div>
+          <div class="n" data-node="wg" data-step="4" style="grid-area:wg"><span class="chip"><img src="../../assets/icons/wireguard.svg" alt=""></span><span class="t"><b>WireGuard</b><small>Encrypted tunnel home</small></span></div>
+          <div class="n n-hub" data-node="pi" data-step="1" style="grid-area:pi"><span class="chip"><img src="../../assets/icons/pihole.svg" alt=""></span><span class="t"><b>Pi-hole</b><small>Answers every DNS query</small></span></div>
+          <div class="n" data-node="bl" data-step="2" style="grid-area:bl"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg></span><span class="t"><b>Blocklists</b><small>Ads, trackers, malware</small></span></div>
+          <div class="n" data-node="up" data-step="3" style="grid-area:up"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="t"><b>Upstream DNS</b><small>Allowed names only</small></span></div>
+          <p class="dg-note" data-node="nt" data-step="5" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>Split tunnel: only DNS goes home</p>
         </div>
       </figure>
 
@@ -139,13 +139,13 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li>Installed Pi-hole on Linux in my home lab and made it the DNS server.</li>
-          <li>Added blocklists for ads, trackers and malware domains, and update them on a schedule.</li>
-          <li>Kept a short allowlist for the domains some apps need, so blocking does not break logins or payments.</li>
-          <li>Set up a WireGuard server with its own key pair for each device, and opened only its UDP port on the router.</li>
-          <li>Gave the phone a split tunnel: only DNS goes home, so the rest of the traffic keeps its normal speed.</li>
-          <li>Set the tunnel to stay on, so the phone never falls back to the network's own DNS.</li>
-          <li>The Pi-hole dashboard shows every query, what was blocked and which device asked.</li>
+          <li data-step="1">Installed Pi-hole on Linux in my home lab and made it the DNS server.</li>
+          <li data-step="2">Added blocklists for ads, trackers and malware domains, and update them on a schedule.</li>
+          <li data-step="3">Kept a short allowlist for the domains some apps need, so blocking does not break logins or payments.</li>
+          <li data-step="4">Set up a WireGuard server with its own key pair for each device, and opened only its UDP port on the router.</li>
+          <li data-step="5">Gave the phone a split tunnel: only DNS goes home, so the rest of the traffic keeps its normal speed.</li>
+          <li data-step="6">Set the tunnel to stay on, so the phone never falls back to the network's own DNS.</li>
+          <li data-step="7">The Pi-hole dashboard shows every query, what was blocked and which device asked.</li>
         </ol>
         <p class="callout"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg><span><b>Why DNS.</b> Blocking at DNS stops an ad before it loads, in every app, with no blocker on the phone. A blocked name gets an empty answer, so nothing is downloaded.</span></p>
       </section>

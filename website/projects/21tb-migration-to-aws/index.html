@@ -121,14 +121,14 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>tar keeps the links, S3 carries the chunks</h2></figcaption>
-        <div class="dg dg-mig" data-edges="src>tar,tar>s3,s3>ec2,ec2>db" data-edges-narrow="src>tar,tar>s3,s3>ec2,ec2>db">
+        <div class="dg dg-steps dg-mig" data-edges="src>tar,tar>s3,s3>ec2,ec2>db" data-edges-narrow="src>tar,tar>s3,s3>ec2,ec2>db">
           <svg class="wires" aria-hidden="true"></svg>
           <div class="n" data-node="src" style="grid-area:src"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>On-prem servers</b><small>Files with hard links</small></span></div>
-          <div class="n" data-node="tar" style="grid-area:tar"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>tar chunks</b><small>Links kept inside</small></span></div>
-          <div class="n n-hub" data-node="s3" style="grid-area:s3"><span class="chip"><img src="../../assets/icons/aws-s3.svg" alt=""></span><span class="t"><b>Amazon S3</b><small>Carries the chunks</small></span></div>
-          <div class="n" data-node="ec2" style="grid-area:ec2"><span class="chip"><img src="../../assets/icons/aws-ec2.svg" alt=""></span><span class="t"><b>EC2 machine</b><small>Download and untar</small></span></div>
-          <div class="n" data-node="db" style="grid-area:db"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Databases</b><small>Started on AWS</small></span></div>
-          <p class="dg-note" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>S3 alone cannot keep hard links</p>
+          <div class="n" data-node="tar" data-step="1" style="grid-area:tar"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>tar chunks</b><small>Links kept inside</small></span></div>
+          <div class="n n-hub" data-node="s3" data-step="2" style="grid-area:s3"><span class="chip"><img src="../../assets/icons/aws-s3.svg" alt=""></span><span class="t"><b>Amazon S3</b><small>Carries the chunks</small></span></div>
+          <div class="n" data-node="ec2" data-step="3" style="grid-area:ec2"><span class="chip"><img src="../../assets/icons/aws-ec2.svg" alt=""></span><span class="t"><b>EC2 machine</b><small>Download and untar</small></span></div>
+          <div class="n" data-node="db" data-step="4" style="grid-area:db"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Databases</b><small>Started on AWS</small></span></div>
+          <p class="dg-note" data-node="nt" data-step="1" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>S3 alone cannot keep hard links</p>
         </div>
       </figure>
 
@@ -140,10 +140,10 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li>Packed the data into tar archives split into chunks. tar records a hard link as a link, not as a second copy of the file.</li>
-          <li>Uploaded the tar chunks to S3, which served as the transfer point between on-prem and AWS.</li>
-          <li>Downloaded the chunks onto the EC2 machine and unpacked them there, which rebuilt every hard link exactly as it was.</li>
-          <li>Checked that the restored data matched the source size, then started the databases from it.</li>
+          <li data-step="1">Packed the data into tar archives split into chunks. tar records a hard link as a link, not as a second copy of the file.</li>
+          <li data-step="2">Uploaded the tar chunks to S3, which served as the transfer point between on-prem and AWS.</li>
+          <li data-step="3">Downloaded the chunks onto the EC2 machine and unpacked them there, which rebuilt every hard link exactly as it was.</li>
+          <li data-step="4">Checked that the restored data matched the source size, then started the databases from it.</li>
         </ol>
         <p class="callout"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg><span><b>Why tar.</b> S3 can carry the bytes but not the links between files. tar wraps the links inside the archive, so they survive the trip and come back when it is unpacked.</span></p>
       </section>

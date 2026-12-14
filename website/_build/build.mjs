@@ -25,17 +25,28 @@ const chip = (R, ic, cls = '') =>
 /* ---------- Diagrams ---------- */
 const node = (R, id, b, s, ic, cls = '', area = true) =>
   `<div class="n${cls ? ' ' + cls : ''}" data-node="${id}"${area ? ` style="grid-area:${id}"` : ''}>${chip(R, ic)}<span class="t"><b>${b}</b><small>${s}</small></span></div>`;
-const dg = (cls, edges, narrow, inner) =>
-  `<div class="dg ${cls}" data-edges="${edges}" data-edges-narrow="${narrow}">
+const dg = (cls, edges, narrow, inner) => `<div class="dg ${cls}" data-edges="${edges}" data-edges-narrow="${narrow}">
           <svg class="wires" aria-hidden="true"></svg>
           ${inner.join('\n          ')}
         </div>`;
+/* Puts the project's step number on each node it maps, so the diagram matches "How I did it" */
+const withSteps = (html, map = {}) => {
+  let out = html.replace(/^<div class="dg /, '<div class="dg dg-steps ');
+  for (const [id, n] of Object.entries(map)) {
+    const before = out;
+    out = out.replace(`data-node="${id}"`, `data-node="${id}" data-step="${n}"`);
+    if (out === before) throw new Error(`No diagram node "${id}"`);
+  }
+  return out;
+};
+/* A small tag on a node, e.g. the step where a person approves */
+const tag = (text, ic = 'i-users') => `<span class="n-tag">${ico(ic)}${text}</span>`;
 
 const DIAGRAMS = {
   ami: (R) => dg('dg-ami', 'jr>lf,lf>pr,pr>ib,ib>as,as>ck', 'jr>lf,lf>pr,pr>ib,ib>as,as>ck', [
     node(R, 'jr', 'Jira ticket', 'SM-412', 'jira'),
     node(R, 'lf', 'Langflow agent', 'Drafts the change', '#i-bot'),
-    node(R, 'pr', 'Pull request', 'Reviewed by me', 'github', 'n-hub'),
+    node(R, 'pr', 'Pull request', 'Reviewed by me', 'github', 'n-hub').replace('</div>', `${tag('I approve')}</div>`),
     node(R, 'ib', 'EC2 Image Builder', 'New AMI, tested', 'aws-ec2'),
     node(R, 'as', 'ASG refresh', 'In batches', 'aws'),
     node(R, 'ck', 'Health check', 'up == 1', 'prometheus'),
@@ -46,7 +57,7 @@ const DIAGRAMS = {
     node(R, 'cf', 'Config servers', 'Shard metadata', '#i-settings'),
     `<div class="n n-shard" data-node="s1" style="grid-area:s1">${chip(R, '#i-db')}<span class="t"><b>Shard 1</b><small>1,500 qps</small><span class="meter" aria-hidden="true"><b style="--w:60%"></b></span></span></div>`,
     `<div class="n n-shard" data-node="s2" style="grid-area:s2">${chip(R, '#i-db')}<span class="t"><b>Shard 2 <em class="new">new</em></b><small>1,000 qps, 5M+ docs</small><span class="meter" aria-hidden="true"><b style="--w:40%"></b></span></span></div>`,
-    `<p class="dg-note" style="grid-area:nt">${ico('i-key')}x.509 member auth</p>`,
+    `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-key')}x.509 member auth</p>`,
   ]),
   mig: (R) => dg('dg-mig', 'src>tar,tar>s3,s3>ec2,ec2>db', 'src>tar,tar>s3,s3>ec2,ec2>db', [
     node(R, 'src', 'On-prem servers', 'Files with hard links', '#i-server'),
@@ -54,7 +65,7 @@ const DIAGRAMS = {
     node(R, 's3', 'Amazon S3', 'Carries the chunks', 'aws-s3', 'n-hub'),
     node(R, 'ec2', 'EC2 machine', 'Download and untar', 'aws-ec2'),
     node(R, 'db', 'Databases', 'Started on AWS', '#i-db'),
-    `<p class="dg-note" style="grid-area:nt">${ico('i-key')}S3 alone cannot keep hard links</p>`,
+    `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-key')}S3 alone cannot keep hard links</p>`,
   ]),
   sla: (R) => dg('dg-sla', 'my>bc,bc>ne,ne>pm,pm>gf', 'my>bc,bc>ne,ne>pm,pm>gf', [
     node(R, 'my', 'MySQL', 'Behind ProxySQL', 'mysql'),
@@ -95,7 +106,7 @@ const DIAGRAMS = {
     node(R, 'hp', 'HAProxy', 'ACME certificates', '#i-settings'),
     node(R, 'k8', 'Kubernetes VMs', 'On Proxmox', '#i-server'),
     node(R, 'vw', 'Vaultwarden', 'Self-hosted', '#i-key'),
-    `<p class="dg-note" style="grid-area:nt">${ico('i-monitor')}Wazuh, Prometheus and Grafana watch it all</p>`,
+    `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-monitor')}Wazuh, Prometheus and Grafana watch it all</p>`,
   ]),
   kio: (R) => dg('dg-kio', 'usb>lg,lg>ks,ks>xr,xr>tm,tm>ok', 'usb>lg,lg>ks,ks>xr,xr>tm,tm>ok', [
     node(R, 'usb', 'GParted Live USB', 'Kiosk image built in', '#i-usb', 'n-hub'),
@@ -110,14 +121,14 @@ const DIAGRAMS = {
     node(R, 'fw', 'Firewall', 'Only the VPN port', '#i-key'),
     node(R, 'ov', 'OpenVPN server', 'TLS tunnel', 'openvpn', 'n-hub'),
     node(R, 'lan', 'Office network', 'Only pushed routes', '#i-server'),
-    `<p class="dg-note" style="grid-area:nt">${ico('i-key')}Own CA: one certificate per user, revoked one by one</p>`,
+    `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-key')}Own CA: one certificate per user, revoked one by one</p>`,
   ]),
   vbr: (R) => dg('dg-vbr', 'vb>ck,ck>zb,zb>al', 'vb>ck,ck>zb,zb>al', [
     node(R, 'vb', 'Veeam B&amp;R server', 'Backup jobs', 'veeam'),
     node(R, 'ck', 'Job checks', 'State of every job', '#i-cal'),
     node(R, 'zb', 'Zabbix', 'Triggers per state', '#i-monitor', 'n-hub'),
     node(R, 'al', 'Alerts', 'Failed or stuck jobs', '#i-chat'),
-    `<ul class="dg-states" style="grid-area:nt" aria-label="Job states tracked"><li class="st-ok">Success</li><li class="st-run">Running</li><li class="st-warn">Warning</li><li class="st-fail">Failed</li></ul>`,
+    `<ul class="dg-states" data-node="nt" style="grid-area:nt" aria-label="Job states tracked"><li class="st-ok">Success</li><li class="st-run">Running</li><li class="st-warn">Warning</li><li class="st-fail">Failed</li></ul>`,
   ]),
   dmc: (R) => `<div class="dg dg-dmc" data-edges="cl>rt,rt>sh,rt>cf" data-edges-narrow="cl>rt,rt>cf,rt>sh">
           <svg class="wires" aria-hidden="true"></svg>
@@ -132,7 +143,7 @@ const DIAGRAMS = {
             ${node(R, 's2', 'Shard 2', 'Shard server', '#i-db', '', false)}
             ${node(R, 's3', 'Shard 3', 'Shard server', '#i-db', '', false)}
           </div>
-          <p class="dg-note" style="grid-area:nt">${ico('i-key')}Keyfile auth, users from init scripts</p>
+          <p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-key')}Keyfile auth, users from init scripts</p>
         </div>`,
   dns: (R) => dg('dg-dns', 'ph>wg,wg>pi,pi>bl,pi>up', 'ph>wg,wg>pi,pi>bl,pi>up', [
     node(R, 'ph', 'Phone', 'Any network', '#i-phone'),
@@ -140,7 +151,7 @@ const DIAGRAMS = {
     node(R, 'pi', 'Pi-hole', 'Answers every DNS query', 'pihole', 'n-hub'),
     node(R, 'bl', 'Blocklists', 'Ads, trackers, malware', '#i-ban'),
     node(R, 'up', 'Upstream DNS', 'Allowed names only', '#i-globe'),
-    `<p class="dg-note" style="grid-area:nt">${ico('i-key')}Split tunnel: only DNS goes home</p>`,
+    `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-key')}Split tunnel: only DNS goes home</p>`,
   ]),
 };
 
@@ -152,6 +163,7 @@ const PROJECTS = [
     lead: 'A Langflow agent turns a deployment ticket into a pull request, a new AMI and a rolling Auto Scaling refresh. I approve every step that changes AWS.',
     stack: [['Langflow', '#i-bot'], ['Python', 'python'], ['Jira', 'jira'], ['GitHub', 'github'], ['EC2 Image Builder', 'aws-ec2'], ['Auto Scaling', 'aws']],
     diagram: 'ami', caption: 'Ticket to rollout, with a human in the middle',
+    nodeSteps: { jr: 1, lf: 2, pr: 3, ib: 4, as: 5, ck: 6 },
     problem: 'Shipping a new package version to AWS meant the same manual steps every time: read the ticket, bump version pins, build an image, roll it out. Repetitive work like that is where mistakes happen.',
     steps: [
       'The agent reads the Jira ticket and signs in through AWS SSO.',
@@ -171,6 +183,7 @@ const PROJECTS = [
     facts: [['5M+', 'documents moved'], ['2,500 qps', 'split 1,500 / 1,000'], ['0', 'downtime']],
     stack: [['MongoDB', 'mongodb'], ['x.509 / TLS', '#i-key'], ['Foreman', '#i-cal'], ['Puppet', 'puppet-icon'], ['Grafana', 'grafana']],
     diagram: 'mdb', caption: 'Two shards behind mongos',
+    nodeSteps: { s2: 1, nt: 4, ms: 5 },
     problem: 'A production sharded cluster was running everything on a single shard. Data and traffic kept growing and there was no headroom left.',
     steps: [
       'Designed primary, secondary and arbiter replica sets that reuse existing capacity, so only one new machine was needed.',
@@ -187,6 +200,7 @@ const PROJECTS = [
     lead: 'I built a complete MongoDB sharded cluster in Docker Compose: three config servers, three shard servers and two mongos routers, with authentication and users set up by init scripts. One command brings it up for testing.',
     stack: [['Docker Compose', 'docker'], ['MongoDB', 'mongodb'], ['Init scripts', 'bash'], ['Keyfile auth', '#i-key']],
     diagram: 'dmc', caption: 'Production shape, on one machine',
+    nodeSteps: { cf: 2, s1: 2, s2: 2, s3: 2, nt: 3, cl: 5, m1: 7, m2: 7 },
     problem: 'Testing changes on the real sharded clusters was risky, and a single local mongod does not behave like a sharded cluster with authentication.',
     steps: [
       'One docker-compose.yml defines all eight containers: three config servers, three shard servers and two mongos routers, on their own network with named volumes.',
@@ -208,6 +222,7 @@ const PROJECTS = [
     facts: [['tar chunks', 'carried through S3'], ['hard links', 'kept intact'], ['1:1', 'size after restore']],
     stack: [['Bash', 'bash'], ['tar', '#i-settings'], ['Amazon S3', 'aws-s3'], ['Amazon EC2', 'aws-ec2']],
     diagram: 'mig', caption: 'tar keeps the links, S3 carries the chunks',
+    nodeSteps: { nt: 1, tar: 1, s3: 2, ec2: 3, db: 4 },
     problem: 'The databases had to move to EC2 by way of S3, but their files rely on hard links. S3 stores plain objects and has no idea what a hard link is, so uploading the files directly would have turned every link into a separate full copy and blown up the data set.',
     steps: [
       'Packed the data into tar archives split into chunks. tar records a hard link as a link, not as a second copy of the file.',
@@ -224,6 +239,7 @@ const PROJECTS = [
     lead: 'I defined uptime SLA and SLO targets for MySQL behind ProxySQL, then built the metrics that show whether we meet them.',
     stack: [['MySQL', 'mysql'], ['ProxySQL', '#i-db'], ['Bash', 'bash'], ['Prometheus', 'prometheus'], ['Grafana', 'grafana']],
     diagram: 'sla', caption: 'From a Bash check to an SLO panel',
+    nodeSteps: { my: 2, bc: 2, ne: 3, pm: 3, gf: 4 },
     problem: 'MySQL uptime was not measured against a target, so availability was a feeling rather than a number.',
     steps: [
       'Defined the SLA and SLO targets for uptime.',
@@ -239,6 +255,7 @@ const PROJECTS = [
     lead: 'Prometheus, Grafana and Loki across the fleet, with alerts tuned so PagerDuty only wakes the on-call for something real.',
     stack: [['Prometheus', 'prometheus'], ['Grafana', 'grafana'], ['Loki', '#i-monitor'], ['Wazuh', '#i-key'], ['PagerDuty', 'pagerduty']],
     diagram: 'mon', caption: 'Exporters to alerts',
+    nodeSteps: { ne: 1, my: 1, mo: 1, pg: 2, pm: 4, pd: 4 },
     problem: 'Hosts and databases need to be watched around the clock, and noisy alerts teach people to ignore the pager.',
     steps: [
       'Node and process exporters on Linux hosts, plus mysqld and MongoDB exporters on the databases.',
@@ -255,6 +272,7 @@ const PROJECTS = [
     lead: 'Two separate jobs across on-prem and hybrid IBM and Linux fleets. Foreman deploys new versions to the hosts, and patching runs through custom agents that record every result in a central database.',
     stack: [['Foreman', '#i-ship'], ['Custom agents', '#i-bot'], ['Patch database', '#i-db'], ['Linux', 'linux-tux'], ['Bash', 'bash']],
     diagram: 'pup', caption: 'Foreman deploys, agents patch',
+    nodeSteps: { fm: 1, hs: 1, ag: 2, db: 3 },
     problem: 'Deploying and patching by hand across many IBM and Linux hosts is slow, and it is easy to lose track of which host runs which version and which ones are still waiting for a patch.',
     steps: [
       'Deployments go through Foreman, which rolls new versions out to the hosts.',
@@ -270,6 +288,7 @@ const PROJECTS = [
     lead: 'I built monitoring for the Veeam backup server and every job on it, so we always knew whether last night\'s backups succeeded, were still running, or failed.',
     stack: [['Veeam Backup &amp; Replication', 'veeam'], ['Zabbix', '#i-monitor'], ['Windows Server', '#i-server']],
     diagram: 'vbr', caption: 'Every job, every state',
+    nodeSteps: { vb: 1, ck: 2, nt: 3, zb: 4, al: 4 },
     problem: 'Backups were only checked when someone remembered to open the Veeam console. A failed or stuck job could go unnoticed until the day a restore was needed.',
     steps: [
       'Monitored the Veeam backup server itself, so we knew it was up and its services were running.',
@@ -285,6 +304,7 @@ const PROJECTS = [
     lead: 'I turned Linux into a single-purpose touchscreen kiosk, packed it into a custom GParted USB that installs or updates it on any machine, and remapped the touch matrix so every tap lands under the finger.',
     stack: [['Linux', 'linux-tux'], ['GParted Live USB', '#i-usb'], ['Xorg and xrandr', '#i-monitor'], ['xinput', '#i-settings'], ['Bash', 'bash']],
     diagram: 'kio', caption: 'From one USB stick to a working kiosk',
+    nodeSteps: { lg: 1, ks: 2, xr: 3, tm: 4, ok: 5, usb: 6 },
     problem: 'The screens had to run one app and nothing else, and every machine needed the same setup and the same version. They were mounted in an orientation the panels did not use by default, and after rotating the picture, touches still landed in the old orientation.',
     steps: [
       'Set up a dedicated user that logs in on its own and starts straight into one full-screen app.',
@@ -305,6 +325,7 @@ const PROJECTS = [
     lead: 'I set up OpenVPN so people could reach their office network from anywhere, with a certificate for every user and only the routes they need.',
     stack: [['OpenVPN', 'openvpn'], ['Own CA', '#i-key'], ['Linux', 'linux-tux'], ['Firewall rules', '#i-settings']],
     diagram: 'vpn', caption: 'One tunnel, one certificate per person',
+    nodeSteps: { nt: 1, ov: 2, lan: 2, us: 3, fw: 4 },
     problem: 'People needed office systems from home and on the road, without those systems being exposed to the internet.',
     steps: [
       'Built a small certificate authority, so the server and every user get their own certificate.',
@@ -321,6 +342,7 @@ const PROJECTS = [
     lead: 'A home-lab pipeline that only ships a Spring Boot release when the tests pass, and rolls back on its own when the service does not come up.',
     stack: [['GitHub Actions', 'github-actions'], ['Maven', '#i-settings'], ['Testcontainers', '#i-check'], ['Docker Compose', '#i-server'], ['Keycloak', '#i-key']],
     diagram: 'ci', caption: 'Ship on green, undo on red',
+    nodeSteps: { gh: 1, rn: 1, ts: 2, dp: 3, sd: 4, rb: 5 },
     problem: 'I wanted backend releases that cannot leave a broken service behind, without paying for hosted runners.',
     steps: [
       'GitHub Actions jobs run on my own self-hosted runners.',
@@ -338,6 +360,7 @@ const PROJECTS = [
     lead: 'My own small data center: Kubernetes VMs on Proxmox behind pfSense. It is where I try things before I use them at work.',
     stack: [['Proxmox', '#i-server'], ['Kubernetes', '#i-settings'], ['pfSense', '#i-key'], ['HAProxy', '#i-settings'], ['Wazuh', '#i-key'], ['Grafana', 'grafana']],
     diagram: 'lab', caption: 'Segmented, proxied, watched',
+    nodeSteps: { k8: 1, pf: 2, hp: 3, vw: 4, nt: 5 },
     problem: 'Some things are only learned by breaking them, and production is not the place for that.',
     steps: [
       'Proxmox hosts the VMs, including a small Kubernetes cluster.',
@@ -354,6 +377,7 @@ const PROJECTS = [
     lead: 'My phone sends its DNS through a WireGuard tunnel to Pi-hole at home, so ads and trackers are blocked on mobile data and public Wi-Fi, in apps as well as in the browser.',
     stack: [['Pi-hole', 'pihole'], ['WireGuard', 'wireguard'], ['Blocklists', '#i-ban'], ['Linux', 'linux-tux']],
     diagram: 'dns', caption: 'Ads stop at my DNS, wherever I am',
+    nodeSteps: { pi: 1, bl: 2, up: 3, wg: 4, nt: 5, ph: 6 },
     problem: 'Ads and trackers followed my phone onto every network, and a browser blocker does nothing for the ads inside apps.',
     steps: [
       'Installed Pi-hole on Linux in my home lab and made it the DNS server.',
@@ -689,7 +713,7 @@ function projectPage(p, i) {
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>${esc(p.caption)}</h2></figcaption>
-        ${DIAGRAMS[p.diagram](R)}
+        ${withSteps(DIAGRAMS[p.diagram](R), p.nodeSteps)}
       </figure>
 
       <section aria-labelledby="pb-h">
@@ -700,7 +724,7 @@ function projectPage(p, i) {
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-${p.steps.map((s) => `          <li>${esc(s)}</li>`).join('\n')}
+${p.steps.map((s, i) => `          <li data-step="${i + 1}">${esc(s)}</li>`).join('\n')}
         </ol>${p.note ? `
         <p class="callout">${ico('i-key')}<span><b>${p.note[0]}.</b> ${esc(p.note[1])}</span></p>` : ''}
       </section>

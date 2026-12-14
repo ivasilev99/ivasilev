@@ -120,16 +120,16 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>Exporters to alerts</h2></figcaption>
-        <div class="dg dg-mon" data-edges="ne>pm,my>pm,mo>pm,pg>pm,pm>pd,pm>gf" data-edges-narrow="src>pm,pm>pd,pm>gf">
+        <div class="dg dg-steps dg-mon" data-edges="ne>pm,my>pm,mo>pm,pg>pm,pm>pd,pm>gf" data-edges-narrow="src>pm,pm>pd,pm>gf">
           <svg class="wires" aria-hidden="true"></svg>
           <div class="grp" data-node="src" style="grid-area:src">
-            <div class="n" data-node="ne"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>Node exporter</b><small>Linux hosts</small></span></div>
-            <div class="n" data-node="my"><span class="chip"><img src="../../assets/icons/mysql.svg" alt=""></span><span class="t"><b>mysqld exporter</b><small>MySQL</small></span></div>
-            <div class="n" data-node="mo"><span class="chip"><img src="../../assets/icons/mongodb.svg" alt=""></span><span class="t"><b>MongoDB exporter</b><small>Shards</small></span></div>
-            <div class="n" data-node="pg"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>Pushgateway</b><small>Bash collectors</small></span></div>
+            <div class="n" data-node="ne" data-step="1"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>Node exporter</b><small>Linux hosts</small></span></div>
+            <div class="n" data-node="my" data-step="1"><span class="chip"><img src="../../assets/icons/mysql.svg" alt=""></span><span class="t"><b>mysqld exporter</b><small>MySQL</small></span></div>
+            <div class="n" data-node="mo" data-step="1"><span class="chip"><img src="../../assets/icons/mongodb.svg" alt=""></span><span class="t"><b>MongoDB exporter</b><small>Shards</small></span></div>
+            <div class="n" data-node="pg" data-step="2"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>Pushgateway</b><small>Bash collectors</small></span></div>
           </div>
-          <div class="n n-hub" data-node="pm" style="grid-area:pm"><span class="chip"><img src="../../assets/icons/prometheus.svg" alt=""></span><span class="t"><b>Prometheus</b><small>Alert rules</small></span></div>
-          <div class="n" data-node="pd" style="grid-area:pd"><span class="chip"><img src="../../assets/icons/pagerduty.svg" alt=""></span><span class="t"><b>PagerDuty</b><small>On-call</small></span></div>
+          <div class="n n-hub" data-node="pm" data-step="4" style="grid-area:pm"><span class="chip"><img src="../../assets/icons/prometheus.svg" alt=""></span><span class="t"><b>Prometheus</b><small>Alert rules</small></span></div>
+          <div class="n" data-node="pd" data-step="4" style="grid-area:pd"><span class="chip"><img src="../../assets/icons/pagerduty.svg" alt=""></span><span class="t"><b>PagerDuty</b><small>On-call</small></span></div>
           <div class="n" data-node="gf" style="grid-area:gf"><span class="chip"><img src="../../assets/icons/grafana.svg" alt=""></span><span class="t"><b>Grafana</b><small>Dashboards</small></span></div>
         </div>
       </figure>
@@ -142,11 +142,11 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li>Node and process exporters on Linux hosts, plus mysqld and MongoDB exporters on the databases.</li>
-          <li>Bash jobs push custom metrics through Pushgateway.</li>
-          <li>Logs go to Loki. Wazuh covers security events.</li>
-          <li>Prometheus alert rules page the on-call rotation through PagerDuty. I am part of that rotation.</li>
-          <li>I tune noisy alerts and add custom metrics where an incident shows a gap.</li>
+          <li data-step="1">Node and process exporters on Linux hosts, plus mysqld and MongoDB exporters on the databases.</li>
+          <li data-step="2">Bash jobs push custom metrics through Pushgateway.</li>
+          <li data-step="3">Logs go to Loki. Wazuh covers security events.</li>
+          <li data-step="4">Prometheus alert rules page the on-call rotation through PagerDuty. I am part of that rotation.</li>
+          <li data-step="5">I tune noisy alerts and add custom metrics where an incident shows a gap.</li>
         </ol>
       </section>
 

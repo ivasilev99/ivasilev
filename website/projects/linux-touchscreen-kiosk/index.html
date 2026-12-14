@@ -120,14 +120,14 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>From one USB stick to a working kiosk</h2></figcaption>
-        <div class="dg dg-kio" data-edges="usb>lg,lg>ks,ks>xr,xr>tm,tm>ok" data-edges-narrow="usb>lg,lg>ks,ks>xr,xr>tm,tm>ok">
+        <div class="dg dg-steps dg-kio" data-edges="usb>lg,lg>ks,ks>xr,xr>tm,tm>ok" data-edges-narrow="usb>lg,lg>ks,ks>xr,xr>tm,tm>ok">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n n-hub" data-node="usb" style="grid-area:usb"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-usb"/></svg></span><span class="t"><b>GParted Live USB</b><small>Kiosk image built in</small></span></div>
-          <div class="n" data-node="lg" style="grid-area:lg"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>Auto-login</b><small>Kiosk user</small></span></div>
-          <div class="n" data-node="ks" style="grid-area:ks"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>Kiosk session</b><small>One full-screen app</small></span></div>
-          <div class="n" data-node="xr" style="grid-area:xr"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>xrandr</b><small>Screen rotated</small></span></div>
-          <div class="n" data-node="tm" style="grid-area:tm"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>Touch matrix</b><small>Remapped with xinput</small></span></div>
-          <div class="n" data-node="ok" style="grid-area:ok"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="t"><b>Touch input</b><small>Taps line up</small></span></div>
+          <div class="n n-hub" data-node="usb" data-step="6" style="grid-area:usb"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-usb"/></svg></span><span class="t"><b>GParted Live USB</b><small>Kiosk image built in</small></span></div>
+          <div class="n" data-node="lg" data-step="1" style="grid-area:lg"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>Auto-login</b><small>Kiosk user</small></span></div>
+          <div class="n" data-node="ks" data-step="2" style="grid-area:ks"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>Kiosk session</b><small>One full-screen app</small></span></div>
+          <div class="n" data-node="xr" data-step="3" style="grid-area:xr"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>xrandr</b><small>Screen rotated</small></span></div>
+          <div class="n" data-node="tm" data-step="4" style="grid-area:tm"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>Touch matrix</b><small>Remapped with xinput</small></span></div>
+          <div class="n" data-node="ok" data-step="5" style="grid-area:ok"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="t"><b>Touch input</b><small>Taps line up</small></span></div>
         </div>
       </figure>
 
@@ -139,14 +139,14 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li>Set up a dedicated user that logs in on its own and starts straight into one full-screen app.</li>
-          <li>Locked the session down, so people cannot leave the app or reach the desktop.</li>
-          <li>Rotated the display with xrandr to match how the screen is mounted.</li>
-          <li>Remapped the touchscreen with an xinput coordinate transformation matrix, so the touch axes turn together with the picture.</li>
-          <li>Made the rotation and the matrix apply on every boot, then tested taps in every corner.</li>
-          <li>Built a custom GParted Live USB with the kiosk image and my own components packed inside it.</li>
-          <li>Booting a machine from that USB deploys the full kiosk onto its disk, so a new kiosk needs only the stick.</li>
-          <li>The same USB ships new versions: boot it on an existing kiosk and it moves to the latest build.</li>
+          <li data-step="1">Set up a dedicated user that logs in on its own and starts straight into one full-screen app.</li>
+          <li data-step="2">Locked the session down, so people cannot leave the app or reach the desktop.</li>
+          <li data-step="3">Rotated the display with xrandr to match how the screen is mounted.</li>
+          <li data-step="4">Remapped the touchscreen with an xinput coordinate transformation matrix, so the touch axes turn together with the picture.</li>
+          <li data-step="5">Made the rotation and the matrix apply on every boot, then tested taps in every corner.</li>
+          <li data-step="6">Built a custom GParted Live USB with the kiosk image and my own components packed inside it.</li>
+          <li data-step="7">Booting a machine from that USB deploys the full kiosk onto its disk, so a new kiosk needs only the stick.</li>
+          <li data-step="8">The same USB ships new versions: boot it on an existing kiosk and it moves to the latest build.</li>
         </ol>
         <p class="callout"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg><span><b>Why a matrix.</b> Rotating the screen does not rotate the touch layer. The 3 by 3 matrix swaps and flips the X and Y axes, so touch follows the picture in any rotation.</span></p>
       </section>

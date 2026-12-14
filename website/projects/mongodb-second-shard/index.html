@@ -121,14 +121,14 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>Two shards behind mongos</h2></figcaption>
-        <div class="dg dg-mdb" data-edges="ap>ms,ms>s1,ms>s2,ms>cf" data-edges-narrow="ap>ms,ms>cf,ms>s1,ms>s2">
+        <div class="dg dg-steps dg-mdb" data-edges="ap>ms,ms>s1,ms>s2,ms>cf" data-edges-narrow="ap>ms,ms>cf,ms>s1,ms>s2">
           <svg class="wires" aria-hidden="true"></svg>
           <div class="n" data-node="ap" style="grid-area:ap"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>App servers</b><small>Clients</small></span></div>
-          <div class="n n-hub" data-node="ms" style="grid-area:ms"><span class="chip"><img src="../../assets/icons/mongodb.svg" alt=""></span><span class="t"><b>mongos</b><small>Query router</small></span></div>
+          <div class="n n-hub" data-node="ms" data-step="5" style="grid-area:ms"><span class="chip"><img src="../../assets/icons/mongodb.svg" alt=""></span><span class="t"><b>mongos</b><small>Query router</small></span></div>
           <div class="n" data-node="cf" style="grid-area:cf"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>Config servers</b><small>Shard metadata</small></span></div>
           <div class="n n-shard" data-node="s1" style="grid-area:s1"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Shard 1</b><small>1,500 qps</small><span class="meter" aria-hidden="true"><b style="--w:60%"></b></span></span></div>
-          <div class="n n-shard" data-node="s2" style="grid-area:s2"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Shard 2 <em class="new">new</em></b><small>1,000 qps, 5M+ docs</small><span class="meter" aria-hidden="true"><b style="--w:40%"></b></span></span></div>
-          <p class="dg-note" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>x.509 member auth</p>
+          <div class="n n-shard" data-node="s2" data-step="1" style="grid-area:s2"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Shard 2 <em class="new">new</em></b><small>1,000 qps, 5M+ docs</small><span class="meter" aria-hidden="true"><b style="--w:40%"></b></span></span></div>
+          <p class="dg-note" data-node="nt" data-step="4" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>x.509 member auth</p>
         </div>
       </figure>
 
@@ -140,11 +140,11 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li>Designed primary, secondary and arbiter replica sets that reuse existing capacity, so only one new machine was needed.</li>
-          <li>Checked failure domains so that losing any single host never removes two votes from the same shard.</li>
-          <li>Provisioned the new host with Foreman. Puppet manages the mongod configs and services.</li>
-          <li>Turned on TLS and x.509 member authentication, with authorization enabled.</li>
-          <li>Added the replica set through mongos and let the balancer migrate chunks onto it.</li>
+          <li data-step="1">Designed primary, secondary and arbiter replica sets that reuse existing capacity, so only one new machine was needed.</li>
+          <li data-step="2">Checked failure domains so that losing any single host never removes two votes from the same shard.</li>
+          <li data-step="3">Provisioned the new host with Foreman. Puppet manages the mongod configs and services.</li>
+          <li data-step="4">Turned on TLS and x.509 member authentication, with authorization enabled.</li>
+          <li data-step="5">Added the replica set through mongos and let the balancer migrate chunks onto it.</li>
         </ol>
       </section>
 

@@ -120,12 +120,12 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>Foreman deploys, agents patch</h2></figcaption>
-        <div class="dg dg-pup" data-edges="fm>hs,ag>db" data-edges-narrow="fm>hs,ag>db">
+        <div class="dg dg-steps dg-pup" data-edges="fm>hs,ag>db" data-edges-narrow="fm>hs,ag>db">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n" data-node="fm" style="grid-area:fm"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-ship"/></svg></span><span class="t"><b>Foreman</b><small>Deploys new versions</small></span></div>
-          <div class="n" data-node="hs" style="grid-area:hs"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>IBM and Linux hosts</b><small>Run the new version</small></span></div>
-          <div class="n" data-node="ag" style="grid-area:ag"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg></span><span class="t"><b>Custom agents</b><small>Patch each host</small></span></div>
-          <div class="n n-hub" data-node="db" style="grid-area:db"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Patch database</b><small>Status of every host</small></span></div>
+          <div class="n" data-node="fm" data-step="1" style="grid-area:fm"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-ship"/></svg></span><span class="t"><b>Foreman</b><small>Deploys new versions</small></span></div>
+          <div class="n" data-node="hs" data-step="1" style="grid-area:hs"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>IBM and Linux hosts</b><small>Run the new version</small></span></div>
+          <div class="n" data-node="ag" data-step="2" style="grid-area:ag"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg></span><span class="t"><b>Custom agents</b><small>Patch each host</small></span></div>
+          <div class="n n-hub" data-node="db" data-step="3" style="grid-area:db"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Patch database</b><small>Status of every host</small></span></div>
         </div>
       </figure>
 
@@ -137,10 +137,10 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li>Deployments go through Foreman, which rolls new versions out to the hosts.</li>
-          <li>Patching is a separate path: custom agents on the hosts apply the patches.</li>
-          <li>Each agent writes its result to a central database.</li>
-          <li>The database shows which hosts are patched, which are pending and which failed, so nothing slips through.</li>
+          <li data-step="1">Deployments go through Foreman, which rolls new versions out to the hosts.</li>
+          <li data-step="2">Patching is a separate path: custom agents on the hosts apply the patches.</li>
+          <li data-step="3">Each agent writes its result to a central database.</li>
+          <li data-step="4">The database shows which hosts are patched, which are pending and which failed, so nothing slips through.</li>
         </ol>
       </section>
 

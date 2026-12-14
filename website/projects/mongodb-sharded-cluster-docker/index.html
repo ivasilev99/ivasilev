@@ -120,20 +120,20 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>Production shape, on one machine</h2></figcaption>
-        <div class="dg dg-dmc" data-edges="cl>rt,rt>sh,rt>cf" data-edges-narrow="cl>rt,rt>cf,rt>sh">
+        <div class="dg dg-steps dg-dmc" data-edges="cl>rt,rt>sh,rt>cf" data-edges-narrow="cl>rt,rt>cf,rt>sh">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n" data-node="cl" style="grid-area:cl"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>Test client</b><small>mongosh, app users</small></span></div>
+          <div class="n" data-node="cl" data-step="5" style="grid-area:cl"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>Test client</b><small>mongosh, app users</small></span></div>
           <div class="grp" data-node="rt" style="grid-area:rt">
-            <div class="n n-hub" data-node="m1"><span class="chip"><img src="../../assets/icons/mongodb.svg" alt=""></span><span class="t"><b>mongos 1</b><small>Router</small></span></div>
-            <div class="n n-hub" data-node="m2"><span class="chip"><img src="../../assets/icons/mongodb.svg" alt=""></span><span class="t"><b>mongos 2</b><small>Router</small></span></div>
+            <div class="n n-hub" data-node="m1" data-step="7"><span class="chip"><img src="../../assets/icons/mongodb.svg" alt=""></span><span class="t"><b>mongos 1</b><small>Router</small></span></div>
+            <div class="n n-hub" data-node="m2" data-step="7"><span class="chip"><img src="../../assets/icons/mongodb.svg" alt=""></span><span class="t"><b>mongos 2</b><small>Router</small></span></div>
           </div>
-          <div class="n" data-node="cf" style="grid-area:cf"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>Config servers</b><small>Replica set of 3</small></span></div>
+          <div class="n" data-node="cf" data-step="2" style="grid-area:cf"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>Config servers</b><small>Replica set of 3</small></span></div>
           <div class="grp" data-node="sh" style="grid-area:sh">
-            <div class="n" data-node="s1"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Shard 1</b><small>Shard server</small></span></div>
-            <div class="n" data-node="s2"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Shard 2</b><small>Shard server</small></span></div>
-            <div class="n" data-node="s3"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Shard 3</b><small>Shard server</small></span></div>
+            <div class="n" data-node="s1" data-step="2"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Shard 1</b><small>Shard server</small></span></div>
+            <div class="n" data-node="s2" data-step="2"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Shard 2</b><small>Shard server</small></span></div>
+            <div class="n" data-node="s3" data-step="2"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Shard 3</b><small>Shard server</small></span></div>
           </div>
-          <p class="dg-note" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>Keyfile auth, users from init scripts</p>
+          <p class="dg-note" data-node="nt" data-step="3" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>Keyfile auth, users from init scripts</p>
         </div>
       </figure>
 
@@ -145,14 +145,14 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li>One docker-compose.yml defines all eight containers: three config servers, three shard servers and two mongos routers, on their own network with named volumes.</li>
-          <li>The config servers form a replica set of three, and each shard server runs as its own shard.</li>
-          <li>A shared keyfile turns on internal authentication, so the members only trust each other.</li>
-          <li>Init scripts wait until every node is healthy, initiate the replica sets and add the shards through mongos.</li>
-          <li>The scripts create an admin user, then test users with only the roles they need, such as readWrite on one database or read-only.</li>
-          <li>Sharding is enabled on a test database and a collection is sharded on a hashed key, so the data spreads over all three shards.</li>
-          <li>Two mongos routers sit in front, so a client can lose one and keep working.</li>
-          <li>docker compose down -v wipes everything, and the next up builds a clean cluster from scratch.</li>
+          <li data-step="1">One docker-compose.yml defines all eight containers: three config servers, three shard servers and two mongos routers, on their own network with named volumes.</li>
+          <li data-step="2">The config servers form a replica set of three, and each shard server runs as its own shard.</li>
+          <li data-step="3">A shared keyfile turns on internal authentication, so the members only trust each other.</li>
+          <li data-step="4">Init scripts wait until every node is healthy, initiate the replica sets and add the shards through mongos.</li>
+          <li data-step="5">The scripts create an admin user, then test users with only the roles they need, such as readWrite on one database or read-only.</li>
+          <li data-step="6">Sharding is enabled on a test database and a collection is sharded on a hashed key, so the data spreads over all three shards.</li>
+          <li data-step="7">Two mongos routers sit in front, so a client can lose one and keep working.</li>
+          <li data-step="8">docker compose down -v wipes everything, and the next up builds a clean cluster from scratch.</li>
         </ol>
         <p class="callout"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg><span><b>Why a keyfile.</b> With authentication on, cluster members must also prove who they are to each other. A shared keyfile does that in a test setup; production uses x.509 certificates.</span></p>
       </section>
