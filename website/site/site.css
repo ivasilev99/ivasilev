@@ -362,11 +362,12 @@ h2 { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.6rem); line-height: 1.1; font-w
 .dg-dns .dg-note { white-space: normal; text-align: left; justify-self: center; border-radius: 14px; }
 .dg-dns [data-node="pi"] { align-self: stretch; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .dg-dns [data-node="pi"] .t { align-items: center; }
-/* Website: the repo above, my server below */
-.dg-club { grid-template-columns: minmax(0, 1fr); grid-template-areas: "b1" "b2" "nt"; row-gap: 36px; }
+/* Website: the edge above, the backend VM below */
+.dg-club { grid-template-columns: minmax(0, 1fr); grid-template-areas: "edge" "app" "nt"; row-gap: 36px; }
 .dg-club .grp-lane { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 36px; }
-.dg-club .l-code { grid-template-areas: ". gh dp"; }
-.dg-club .l-srv { grid-template-areas: "ad db ng"; }
+.dg-club .l-edge { grid-template-areas: "dns pf hp"; }
+.dg-club .l-app { grid-template-areas: "db ad ui"; }
+.dg-club .dg-note { justify-self: center; }
 /* Platform: the request path, with deploy and monitoring underneath */
 .dg-plat { grid-template-columns: minmax(0, 1fr); grid-template-areas: "req" "ops"; row-gap: 36px; }
 .dg-plat .grp-lane { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 36px; }
@@ -407,8 +408,8 @@ h2 { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.6rem); line-height: 1.1; font-w
   .dg-dmc .dg-note { justify-self: stretch; margin-top: 0; white-space: normal; text-align: left; border-radius: 14px; }
   .dg-dns { grid-template-columns: 1fr 1fr; grid-template-areas: "ph wg" "bl pi" "nt up"; row-gap: 36px; }
   .dg-club .grp-lane, .dg-plat .grp-lane { grid-template-columns: 1fr 1fr; gap: 20px 18px; }
-  .dg-club .l-code { grid-template-areas: "gh dp"; }
-  .dg-club .l-srv { grid-template-areas: "ad ng" "db ng"; }
+  .dg-club .l-edge { grid-template-areas: "dns pf" "hp hp"; }
+  .dg-club .l-app { grid-template-areas: "ui ad" "db db"; }
   .dg-club .dg-note { white-space: normal; text-align: left; border-radius: 14px; }
   .dg-plat .l-req { grid-template-areas: "pf ed" "db ap"; }
   .dg-plat .l-ops { grid-template-areas: "ob ci"; }

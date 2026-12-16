@@ -173,17 +173,18 @@ const DIAGRAMS = {
     node(R, 'up', 'Upstream DNS', 'Allowed names only', '#i-globe'),
     `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-key')}Split tunnel: only DNS goes home</p>`,
   ]),
-  club: (R) => dg('dg-club', 'gh>dp,dp>ng,ad>db,db>ng', 'gh>dp,dp>ng,ad>db,db>ng', [
-    lane('Repository', 'l-code', 'b1', [
-      node(R, 'gh', 'GitHub repo', 'Code and history', 'github'),
-      node(R, 'dp', 'deploy.sh', 'Actions runner, rsync', '#i-ship'),
+  club: (R) => dg('dg-club', 'dns>pf,pf>hp,hp>ui,ui>ad,ad>db', 'dns>pf,pf>hp,hp>ui,ui>ad,ad>db', [
+    lane('Edge', 'l-edge', 'edge', [
+      node(R, 'dns', 'DNS', 'Public name to my IP', '#i-globe'),
+      node(R, 'pf', 'pfSense', 'Firewall, VLANs', '#i-key'),
+      node(R, 'hp', 'HAProxy', 'TLS, rate limits', '#i-settings', 'n-hub'),
     ]),
-    lane('My server', 'l-srv', 'b2', [
-      node(R, 'ad', 'Admin panel', 'Node.js, localhost only', '#i-settings'),
+    lane('Backend VM, internal IP', 'l-app', 'app', [
       node(R, 'db', 'Content files', 'JSON, backed up, versioned', '#i-db'),
-      node(R, 'ng', 'Nginx', 'Serves the static site', 'nginx', 'n-hub'),
+      node(R, 'ad', 'Admin panel', 'Node.js, localhost only', '#i-settings'),
+      node(R, 'ui', 'Site UI', 'Nginx, static pages', 'nginx'),
     ]),
-    `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-server')}Optional: same site on AWS (OpenTofu)</p>`,
+    `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-ship')}Deployed from GitHub by a self-hosted runner</p>`,
   ]),
   plat: (R) => dg('dg-plat nv-tile', 'pf>ed,ed>ap,ap>db,ci>ap,ci>ob', 'pf>ed,ed>ap,ap>db,ci>ap,ci>ob', [
     lane('Request path', 'l-req', 'req', [
@@ -443,13 +444,13 @@ const PROJECTS = [
     lead: 'I built a website and an admin panel for it. Content is edited in the panel, and the site is rebuilt and published on my server in seconds.',
     facts: [['10', 'JSON content files'], ['10-20 s', 'to publish a change'], ['~$20', 'a month on AWS']],
     stack: [['Astro and Tailwind', '#i-globe'], ['Node.js', '#i-settings'], ['Nginx', 'nginx'], ['GitHub', 'github'], ['GitHub Actions', 'github-actions'], ['WireGuard', 'wireguard'], ['Prometheus', 'prometheus'], ['Grafana', 'grafana'], ['Loki', 'grafana'], ['systemd', 'linux-tux'], ['OpenTofu', '#i-key'], ['AWS EC2', 'aws-ec2']],
-    diagram: 'club', caption: 'From the repo and the admin panel to the live site',
-    nodeSteps: { gh: 1, dp: 2, ng: 3, ad: 4, db: 5, nt: 7 },
+    diagram: 'club', caption: 'From the browser through the edge to the site and its admin panel',
+    nodeSteps: { ui: 1, nt: 2, dns: 3, pf: 3, hp: 3, ad: 4, db: 5 },
     problem: 'A site has to be fast, and the people who run it need to change its content themselves, without asking a developer every time.',
     steps: [
       'Built the site with Astro and Tailwind as plain static pages. The code and its history live in a GitHub repo, and all text, dates and pictures sit in ten JSON content files.',
       'Wrote a deploy script. My server has no access to GitHub, so rsync sends the source to it, and it runs npm ci and the build there. A self-hosted GitHub Actions runner in my lab runs the script when I push to main.',
-      'The server sits behind pfSense and HAProxy, which end TLS and rate-limit. Nginx serves the finished files with strict security headers and a content security policy. If a build fails, the live site is not touched.',
+      'A public DNS name points at my pfSense firewall. HAProxy on the frontend ends TLS, applies rate limits and reverse-proxies to the backend VM\'s internal IP, where Nginx serves the finished files with strict security headers and a content security policy. If a build fails, the live site is not touched.',
       'Built the admin panel in Node.js without a framework. It runs as a hardened systemd service on 127.0.0.1 only, and Nginx proxies /admin/ to it.',
       'The JSON files are the site\'s database. Every save is checked field by field and kept with a backup, and the last 30 published versions can be restored.',
       'A deploy merges the repo\'s content with the admin edits, so neither side overwrites the other. Login uses a hashed password, a secure session cookie, a CSRF check on every change and a lock after five wrong tries.',

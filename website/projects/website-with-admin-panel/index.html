@@ -24,7 +24,7 @@
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f5f7f6' : '#0a0e0c');
   })();
 </script>
-<link rel="stylesheet" href="../../site/site.css?v=c60ae03a">
+<link rel="stylesheet" href="../../site/site.css?v=157ea998">
 <script src="../../site/site.js?v=8825397c" defer></script>
 </head>
 <body>
@@ -120,19 +120,20 @@
 
     <article class="case-main">
       <figure class="frame">
-        <figcaption><h2>From the repo and the admin panel to the live site</h2></figcaption>
-        <div class="dg dg-steps dg-club" data-edges="gh>dp,dp>ng,ad>db,db>ng" data-edges-narrow="gh>dp,dp>ng,ad>db,db>ng">
+        <figcaption><h2>From the browser through the edge to the site and its admin panel</h2></figcaption>
+        <div class="dg dg-steps dg-club" data-edges="dns>pf,pf>hp,hp>ui,ui>ad,ad>db" data-edges-narrow="dns>pf,pf>hp,hp>ui,ui>ad,ad>db">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="grp grp-lane l-code" data-lane="Repository" style="grid-area:b1">
-            <div class="n" data-node="gh" data-step="1" style="grid-area:gh"><span class="chip"><img src="../../assets/icons/github.svg" alt=""></span><span class="t"><b>GitHub repo</b><small>Code and history</small></span></div>
-            <div class="n" data-node="dp" data-step="2" style="grid-area:dp"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-ship"/></svg></span><span class="t"><b>deploy.sh</b><small>Actions runner, rsync</small></span></div>
+          <div class="grp grp-lane l-edge" data-lane="Edge" style="grid-area:edge">
+            <div class="n" data-node="dns" data-step="3" style="grid-area:dns"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="t"><b>DNS</b><small>Public name to my IP</small></span></div>
+            <div class="n" data-node="pf" data-step="3" style="grid-area:pf"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><span class="t"><b>pfSense</b><small>Firewall, VLANs</small></span></div>
+            <div class="n n-hub" data-node="hp" data-step="3" style="grid-area:hp"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>HAProxy</b><small>TLS, rate limits</small></span></div>
           </div>
-          <div class="grp grp-lane l-srv" data-lane="My server" style="grid-area:b2">
-            <div class="n" data-node="ad" data-step="4" style="grid-area:ad"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>Admin panel</b><small>Node.js, localhost only</small></span></div>
+          <div class="grp grp-lane l-app" data-lane="Backend VM, internal IP" style="grid-area:app">
             <div class="n" data-node="db" data-step="5" style="grid-area:db"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Content files</b><small>JSON, backed up, versioned</small></span></div>
-            <div class="n n-hub" data-node="ng" data-step="3" style="grid-area:ng"><span class="chip"><img src="../../assets/icons/nginx.svg" alt=""></span><span class="t"><b>Nginx</b><small>Serves the static site</small></span></div>
+            <div class="n" data-node="ad" data-step="4" style="grid-area:ad"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>Admin panel</b><small>Node.js, localhost only</small></span></div>
+            <div class="n" data-node="ui" data-step="1" style="grid-area:ui"><span class="chip"><img src="../../assets/icons/nginx.svg" alt=""></span><span class="t"><b>Site UI</b><small>Nginx, static pages</small></span></div>
           </div>
-          <p class="dg-note" data-node="nt" data-step="7" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg>Optional: same site on AWS (OpenTofu)</p>
+          <p class="dg-note" data-node="nt" data-step="2" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-ship"/></svg>Deployed from GitHub by a self-hosted runner</p>
         </div>
       </figure>
 
@@ -146,7 +147,7 @@
         <ol class="steps">
           <li data-step="1">Built the site with Astro and Tailwind as plain static pages. The code and its history live in a GitHub repo, and all text, dates and pictures sit in ten JSON content files.</li>
           <li data-step="2">Wrote a deploy script. My server has no access to GitHub, so rsync sends the source to it, and it runs npm ci and the build there. A self-hosted GitHub Actions runner in my lab runs the script when I push to main.</li>
-          <li data-step="3">The server sits behind pfSense and HAProxy, which end TLS and rate-limit. Nginx serves the finished files with strict security headers and a content security policy. If a build fails, the live site is not touched.</li>
+          <li data-step="3">A public DNS name points at my pfSense firewall. HAProxy on the frontend ends TLS, applies rate limits and reverse-proxies to the backend VM's internal IP, where Nginx serves the finished files with strict security headers and a content security policy. If a build fails, the live site is not touched.</li>
           <li data-step="4">Built the admin panel in Node.js without a framework. It runs as a hardened systemd service on 127.0.0.1 only, and Nginx proxies /admin/ to it.</li>
           <li data-step="5">The JSON files are the site's database. Every save is checked field by field and kept with a backup, and the last 30 published versions can be restored.</li>
           <li data-step="6">A deploy merges the repo's content with the admin edits, so neither side overwrites the other. Login uses a hashed password, a secure session cookie, a CSRF check on every change and a lock after five wrong tries.</li>
