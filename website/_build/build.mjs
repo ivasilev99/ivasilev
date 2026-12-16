@@ -442,7 +442,7 @@ const PROJECTS = [
     slug: 'website-with-admin-panel', title: 'Website with its own admin panel', where: 'Lab', icon: '#i-globe', tool: 'Nginx',
     short: 'A static website deployed from GitHub to my own server, with an admin panel for editing and publishing content.',
     lead: 'I built a website and an admin panel for it. Content is edited in the panel, and the site is rebuilt and published on my server in seconds.',
-    facts: [['10', 'JSON content files'], ['10-20 s', 'to publish a change'], ['~$20', 'a month on AWS']],
+    facts: [['10', 'JSON content files'], ['10-20 s', 'to publish a change'], ['0', 'servers open to SSH']],
     stack: [['Astro and Tailwind', '#i-globe'], ['Node.js', '#i-settings'], ['Nginx', 'nginx'], ['GitHub', 'github'], ['GitHub Actions', 'github-actions'], ['WireGuard', 'wireguard'], ['Prometheus', 'prometheus'], ['Grafana', 'grafana'], ['Loki', 'grafana'], ['systemd', 'linux-tux'], ['OpenTofu', '#i-key'], ['AWS EC2', 'aws-ec2']],
     diagram: 'club', caption: 'From the browser through the edge to the site and its admin panel',
     nodeSteps: { ui: 1, nt: 2, dns: 3, pf: 3, hp: 3, ad: 4, db: 5 },
@@ -459,7 +459,7 @@ const PROJECTS = [
       'Prometheus and Grafana watch the server and the site, and Loki collects the Nginx, admin panel and system logs, so errors and slow pages show up in one place.',
     ],
     note: ['Why files', 'The content is small and changes a few times a week, so JSON files with backups and versions are simpler and safer than a database server, and the whole site stays portable.'],
-    result: 'Content is changed by non-developers in minutes, and I ship code changes with one push. The same setup can move to AWS for about $20 a month.',
+    result: 'Content is changed by non-developers in minutes, and I ship code changes with one push. The same setup can move to AWS when needed.',
   },
   {
     slug: 'self-hosted-app-platform', title: 'Self-hosted web and mobile app platform', wip: true, where: 'Lab', icon: 'github-actions', tool: 'Spring Boot',
