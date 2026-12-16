@@ -24,7 +24,7 @@
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f5f7f6' : '#0a0e0c');
   })();
 </script>
-<link rel="stylesheet" href="../../site/site.css?v=4ceb3f2a">
+<link rel="stylesheet" href="../../site/site.css?v=c60ae03a">
 <script src="../../site/site.js?v=8825397c" defer></script>
 </head>
 <body>
@@ -122,14 +122,18 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>From the internet to the data, and who watches it</h2></figcaption>
-        <div class="dg dg-steps dg-plat" data-edges="ci>ap,ap>db,pf>ed,ed>ap,ci>ob" data-edges-narrow="ci>ap,ap>db,pf>ed,ed>ap,ci>ob">
+        <div class="dg dg-steps dg-plat nv-tile" data-edges="pf>ed,ed>ap,ap>db,ci>ap,ci>ob" data-edges-narrow="pf>ed,ed>ap,ap>db,ci>ap,ci>ob">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n" data-node="pf" data-step="1" style="grid-area:pf"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><span class="t"><b>pfSense</b><small>HAProxy, TLS, VLAN</small></span></div>
-          <div class="n" data-node="ed" data-step="2" style="grid-area:ed"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>Caddy edge VM</b><small>Routes by path</small></span></div>
-          <div class="n n-hub" data-node="ap" data-step="3" style="grid-area:ap"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>App VM</b><small>Spring Boot, React, Keycloak</small></span></div>
-          <div class="n" data-node="db" data-step="4" style="grid-area:db"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Data VM</b><small>Postgres + pgvector, Redis</small></span></div>
-          <div class="n" data-node="ci" data-step="5" style="grid-area:ci"><span class="chip"><img src="../../assets/icons/github-actions.svg" alt=""></span><span class="t"><b>GitHub Actions</b><small>Self-hosted runner</small></span></div>
-          <div class="n" data-node="ob" data-step="6" style="grid-area:ob"><span class="chip"><img src="../../assets/icons/prometheus.svg" alt=""></span><span class="t"><b>Monitoring VM</b><small>Prometheus, Grafana, Loki</small></span></div>
+          <div class="grp grp-lane l-req" data-lane="Request path" style="grid-area:req">
+            <div class="n" data-node="pf" data-step="1" style="grid-area:pf"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><span class="t"><b>pfSense</b><small>HAProxy, TLS, VLAN</small></span></div>
+            <div class="n" data-node="ed" data-step="2" style="grid-area:ed"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>Caddy edge VM</b><small>Routes by path</small></span></div>
+            <div class="n n-hub" data-node="ap" data-step="3" style="grid-area:ap"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>App VM</b><small>Spring Boot, React, Keycloak</small></span></div>
+            <div class="n" data-node="db" data-step="4" style="grid-area:db"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Data VM</b><small>Postgres + pgvector, Redis</small></span></div>
+          </div>
+          <div class="grp grp-lane l-ops" data-lane="Deploy and watch" style="grid-area:ops">
+            <div class="n" data-node="ci" data-step="5" style="grid-area:ci"><span class="chip"><img src="../../assets/icons/github-actions.svg" alt=""></span><span class="t"><b>GitHub Actions</b><small>Self-hosted runner</small></span></div>
+            <div class="n" data-node="ob" data-step="6" style="grid-area:ob"><span class="chip"><img src="../../assets/icons/prometheus.svg" alt=""></span><span class="t"><b>Monitoring VM</b><small>Prometheus, Grafana, Loki</small></span></div>
+          </div>
         </div>
       </figure>
 

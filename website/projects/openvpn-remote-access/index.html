@@ -24,7 +24,7 @@
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f5f7f6' : '#0a0e0c');
   })();
 </script>
-<link rel="stylesheet" href="../../site/site.css?v=4ceb3f2a">
+<link rel="stylesheet" href="../../site/site.css?v=c60ae03a">
 <script src="../../site/site.js?v=8825397c" defer></script>
 </head>
 <body>
@@ -123,9 +123,11 @@
         <div class="dg dg-steps dg-vpn" data-edges="us>fw,fw>ov,ov>lan" data-edges-narrow="us>fw,fw>ov,ov>lan">
           <svg class="wires" aria-hidden="true"></svg>
           <div class="n" data-node="us" data-step="3" style="grid-area:us"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>Remote staff</b><small>Own client profile</small></span></div>
-          <div class="n" data-node="fw" data-step="4" style="grid-area:fw"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><span class="t"><b>Firewall</b><small>Only the VPN port</small></span></div>
-          <div class="n n-hub" data-node="ov" data-step="2" style="grid-area:ov"><span class="chip"><img src="../../assets/icons/openvpn.svg" alt=""></span><span class="t"><b>OpenVPN server</b><small>TLS tunnel</small></span></div>
-          <div class="n" data-node="lan" data-step="2" style="grid-area:lan"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>Office network</b><small>Only pushed routes</small></span></div>
+          <div class="grp grp-lane l-off" data-lane="Office edge" style="grid-area:off">
+            <div class="n" data-node="fw" data-step="4"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><span class="t"><b>Firewall</b><small>Only the VPN port</small></span></div>
+            <div class="n n-hub" data-node="ov" data-step="2"><span class="chip"><img src="../../assets/icons/openvpn.svg" alt=""></span><span class="t"><b>OpenVPN server</b><small>TLS tunnel</small></span></div>
+            <div class="n" data-node="lan" data-step="2"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>Office network</b><small>Only pushed routes</small></span></div>
+          </div>
           <p class="dg-note" data-node="nt" data-step="1" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>Own CA: one certificate per user, revoked one by one</p>
         </div>
       </figure>

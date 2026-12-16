@@ -24,7 +24,7 @@
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f5f7f6' : '#0a0e0c');
   })();
 </script>
-<link rel="stylesheet" href="../../site/site.css?v=4ceb3f2a">
+<link rel="stylesheet" href="../../site/site.css?v=c60ae03a">
 <script src="../../site/site.js?v=8825397c" defer></script>
 </head>
 <body>
@@ -122,12 +122,16 @@
         <figcaption><h2>From one USB stick to a working kiosk</h2></figcaption>
         <div class="dg dg-steps dg-kio" data-edges="usb>lg,lg>ks,ks>xr,xr>tm,tm>ok" data-edges-narrow="usb>lg,lg>ks,ks>xr,xr>tm,tm>ok">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n n-hub" data-node="usb" data-step="6" style="grid-area:usb"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-usb"/></svg></span><span class="t"><b>GParted Live USB</b><small>Kiosk image built in</small></span></div>
-          <div class="n" data-node="lg" data-step="1" style="grid-area:lg"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>Auto-login</b><small>Kiosk user</small></span></div>
-          <div class="n" data-node="ks" data-step="2" style="grid-area:ks"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>Kiosk session</b><small>One full-screen app</small></span></div>
-          <div class="n" data-node="xr" data-step="3" style="grid-area:xr"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>xrandr</b><small>Screen rotated</small></span></div>
-          <div class="n" data-node="tm" data-step="4" style="grid-area:tm"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>Touch matrix</b><small>Remapped with xinput</small></span></div>
-          <div class="n" data-node="ok" data-step="5" style="grid-area:ok"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="t"><b>Touch input</b><small>Taps line up</small></span></div>
+          <div class="grp grp-lane l-boot" data-lane="Boot" style="grid-area:boot">
+            <div class="n n-hub" data-node="usb" data-step="6"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-usb"/></svg></span><span class="t"><b>GParted Live USB</b><small>Kiosk image built in</small></span></div>
+            <div class="n" data-node="lg" data-step="1"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>Auto-login</b><small>Kiosk user</small></span></div>
+            <div class="n" data-node="ks" data-step="2"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>Kiosk session</b><small>One full-screen app</small></span></div>
+          </div>
+          <div class="grp grp-lane l-scr" data-lane="Screen" style="grid-area:scr">
+            <div class="n" data-node="xr" data-step="3"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>xrandr</b><small>Screen rotated</small></span></div>
+            <div class="n" data-node="tm" data-step="4"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>Touch matrix</b><small>Remapped with xinput</small></span></div>
+            <div class="n" data-node="ok" data-step="5"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="t"><b>Touch input</b><small>Taps line up</small></span></div>
+          </div>
         </div>
       </figure>
 

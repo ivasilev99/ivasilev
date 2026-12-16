@@ -309,7 +309,6 @@ h2 { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.6rem); line-height: 1.1; font-w
 .dg-mon { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "src pm pd" "src pm gf"; }
 .dg-mon .grp { align-self: stretch; }
 /* AMI pipeline */
-.dg-ami { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "jr lf pr" "ck as ib"; row-gap: 40px; }
 /* MongoDB */
 .dg-mdb { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "ap ms s1" "ap ms s2" ". cf nt"; }
 .dg-mdb .dg-note { justify-self: stretch; justify-content: center; }
@@ -317,12 +316,25 @@ h2 { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.6rem); line-height: 1.1; font-w
 .dg-pup { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "fm hs" "ag db"; gap: 40px 64px; }
 .dg-pup .n { flex-direction: column; align-items: flex-start; gap: 8px; }
 /* Migration, SLA, CI, lab */
-.dg-mig, .dg-sla { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
-.dg-mig { grid-template-areas: "src tar s3" "nt db ec2"; }
-.dg-mig .dg-note { white-space: normal; text-align: left; justify-self: stretch; border-radius: 14px; }
-.dg-sla { grid-template-areas: "my bc ne" ". gf pm"; }
-.dg-ci { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "gh rn ts" "rb sd dp"; row-gap: 40px; }
-.dg-lab { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "wan pf hp" "nt k8 vw"; row-gap: 40px; }
+/* Shared building blocks: a labelled zone, icon-on-top tiles, terminal-style steps */
+.grp-lane { padding: 24px 14px 14px; gap: 22px; border: 1px dashed var(--line-2); border-radius: 16px; }
+.grp-lane::before { content: attr(data-lane); position: absolute; top: -9px; left: 14px; padding: 0 8px; background: var(--surface); font: 11.5px/1.4 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.dg.nv-tile .n { flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 12px 8px; }
+.dg.nv-tile .n .t { align-items: center; }
+.dg.nv-term .n { border-radius: 6px; border-left: 3px solid var(--accent-line); }
+.dg.nv-term .n b { font-family: var(--mono); font-weight: 500; font-size: 13px; }
+.n-dash { border-style: dashed; background: transparent; }
+/* AMI: agent lane, my approval, AWS lane */
+.dg-ami { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "ag pr aw"; column-gap: 56px; }
+/* Migration: one conveyor row of tiles */
+.dg-mig { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-areas: "src tar s3 ec2 db" "nt nt nt nt nt"; gap: 34px 28px; }
+.dg-mig .dg-note { justify-self: center; }
+/* SLA: one host box feeding Prometheus, then Grafana */
+.dg-sla { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-areas: "host pm" "host gf"; gap: 36px 90px; }
+/* CI: four across, rollback hangs under the end */
+.dg-ci { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "gh rn ts dp" ". . rb sd"; gap: 40px 28px; }
+/* Home lab: a tree from the internet down to the hosts */
+.dg-lab { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". wan nt" ". pf nt" "k8 hp vw"; row-gap: 36px; }
 .dg-lab .dg-note { white-space: normal; text-align: left; justify-self: stretch; border-radius: 14px; }
 .dg-vbr { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "vb ck zb" "nt nt al"; row-gap: 40px; }
 .dg-states { position: relative; z-index: 1; align-self: center; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -335,20 +347,31 @@ h2 { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.6rem); line-height: 1.1; font-w
 .dg.live .st-run::before { animation: st-pulse 1.4s ease-in-out infinite; }
 @keyframes st-pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .dg.live .st-run::before { animation: none; } }
-.dg-kio, .dg-vpn { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
-.dg-kio { grid-template-areas: "usb lg ks" "ok tm xr"; }
-.dg-vpn { grid-template-areas: "us fw ov" "nt nt lan"; }
-.dg-vpn .dg-note { white-space: normal; text-align: left; justify-self: stretch; border-radius: 14px; }
+/* Kiosk: boot goes down, then the screen setup comes back up */
+.dg-kio { grid-template-columns: minmax(0, 1fr) minmax(0, .45fr) minmax(0, 1fr); grid-template-areas: "boot . scr"; }
+.dg-kio .l-scr { display: flex; flex-direction: column-reverse; }
+/* VPN: staff outside, three hops inside the office edge */
+.dg-vpn { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "us off" "nt nt"; gap: 32px 80px; }
+.dg-vpn .dg-note { white-space: normal; text-align: left; justify-self: center; border-radius: 14px; }
 .dg-dmc { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "cl rt cf" "sh sh sh" "nt nt nt"; row-gap: 40px; }
 .dg-dmc [data-node="sh"], .dg-dmc [data-node="rt"] { padding: 12px; border-radius: 14px; border: 1px dashed var(--line-2); background: var(--surface); }
 .dg-dmc [data-node="sh"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .dg-dmc .dg-note { justify-self: center; margin-top: -16px; }
 .dg-dmc [data-node="rt"] .n b { white-space: nowrap; }
-.dg-dns { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "ph wg pi" "nt up bl"; row-gap: 40px; }
-.dg-dns .dg-note { white-space: normal; text-align: left; justify-self: stretch; border-radius: 14px; }
-.dg-club { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "gh dp ng" "nt ad db"; row-gap: 40px; }
-.dg-club .dg-note { white-space: normal; text-align: left; justify-self: stretch; border-radius: 14px; }
-.dg-plat { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "ci ap db" "ob ed pf"; row-gap: 40px; }
+.dg-dns { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "ph pi bl" "wg pi up" "nt nt nt"; gap: 36px 56px; }
+.dg-dns .dg-note { white-space: normal; text-align: left; justify-self: center; border-radius: 14px; }
+.dg-dns [data-node="pi"] { align-self: stretch; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.dg-dns [data-node="pi"] .t { align-items: center; }
+/* Website: the repo above, my server below */
+.dg-club { grid-template-columns: minmax(0, 1fr); grid-template-areas: "b1" "b2" "nt"; row-gap: 36px; }
+.dg-club .grp-lane { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 36px; }
+.dg-club .l-code { grid-template-areas: ". gh dp"; }
+.dg-club .l-srv { grid-template-areas: "ad db ng"; }
+/* Platform: the request path, with deploy and monitoring underneath */
+.dg-plat { grid-template-columns: minmax(0, 1fr); grid-template-areas: "req" "ops"; row-gap: 36px; }
+.dg-plat .grp-lane { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 36px; }
+.dg-plat .l-req { grid-template-areas: "pf ed ap db"; }
+.dg-plat .l-ops { grid-template-areas: ". . ci ob"; }
 
 @container (max-width: 520px) {
   .dg { --narrow: 1; gap: 20px 18px; }
@@ -357,18 +380,25 @@ h2 { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.6rem); line-height: 1.1; font-w
   .dg-mon .grp { grid-template-columns: 1fr 1fr; padding: 12px; border-radius: 14px; border: 1px dashed var(--line-2); background: var(--surface); }
   .dg-mon .grp .n { flex-direction: column; align-items: flex-start; gap: 8px; }
   .dg-mon [data-node="pm"] { justify-self: center; min-width: 60%; }
-  .dg-ami { grid-template-columns: 1fr 1fr; grid-template-areas: "jr lf" "ib pr" "as ck"; row-gap: 36px; }
   .dg-mdb { grid-template-columns: 1fr 1fr; grid-template-areas: "ap cf" "ms ms" "s1 s2" "nt nt"; row-gap: 36px; }
   .dg-mdb [data-node="ms"] { justify-self: center; min-width: 60%; }
   .dg-pup { grid-template-columns: 1fr 1fr; grid-template-areas: "fm hs" "ag db"; gap: 36px 18px; }
-  .dg-mig { grid-template-columns: 1fr 1fr; grid-template-areas: "src tar" "ec2 s3" "db nt"; row-gap: 36px; }
-  .dg-sla { grid-template-columns: 1fr 1fr; grid-template-areas: "my bc" "pm ne" "gf ."; row-gap: 36px; }
-  .dg-ci { grid-template-columns: 1fr 1fr; grid-template-areas: "gh rn" "dp ts" "sd rb"; row-gap: 36px; }
+  .grp-lane { gap: 18px; }
+  .dg .l-host .n, .dg .l-boot .n, .dg .l-scr .n, .dg .l-off .n { flex-direction: row; align-items: center; gap: 10px; }
+  .dg-ami { grid-template-columns: 1fr; grid-template-areas: "ag" "pr" "aw"; row-gap: 34px; }
+  .dg-ami .grp-lane { grid-template-columns: 1fr 1fr; }
+  .dg-ami [data-node="pr"] { justify-self: center; min-width: 60%; }
+  .dg-mig { grid-template-columns: 1fr 1fr; grid-template-areas: "src tar" "ec2 s3" "db nt"; gap: 36px 18px; }
+  .dg-mig .dg-note { white-space: normal; text-align: left; justify-self: stretch; border-radius: 14px; }
+  .dg-sla { grid-template-columns: 1fr 1fr; grid-template-areas: "host host" "pm gf"; gap: 36px 18px; }
+  .dg-ci { grid-template-columns: 1fr 1fr; grid-template-areas: "gh rn" "dp ts" "sd rb"; gap: 36px 18px; }
   .dg-lab { grid-template-columns: 1fr 1fr; grid-template-areas: "wan pf" "hp hp" "k8 vw" "nt nt"; row-gap: 36px; }
   .dg-lab [data-node="hp"] { justify-self: center; min-width: 60%; flex-direction: row; align-items: center; }
   .dg-vbr { grid-template-columns: 1fr 1fr; grid-template-areas: "vb ck" "al zb" "nt nt"; row-gap: 36px; }
-  .dg-kio { grid-template-columns: 1fr 1fr; grid-template-areas: "usb lg" "xr ks" "tm ok"; row-gap: 36px; }
-  .dg-vpn { grid-template-columns: 1fr 1fr; grid-template-areas: "us fw" "lan ov" "nt nt"; row-gap: 36px; }
+  .dg-kio { grid-template-columns: 1fr; grid-template-areas: "boot" "scr"; row-gap: 36px; }
+  .dg-kio .l-scr { flex-direction: column; }
+  .dg-vpn { grid-template-columns: 1fr; grid-template-areas: "us" "off" "nt"; gap: 34px; }
+  .dg-vpn [data-node="us"] { justify-self: center; min-width: 60%; }
   .dg-dmc { grid-template-columns: 1fr 1fr; grid-template-areas: "cl cf" "rt rt" "sh sh" "nt nt"; row-gap: 36px; }
   .dg-dmc [data-node="rt"] { grid-template-columns: 1fr 1fr; }
   .dg-dmc [data-node="sh"] { gap: 8px; padding: 8px; }
@@ -376,8 +406,12 @@ h2 { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.6rem); line-height: 1.1; font-w
   .dg-dmc [data-node="sh"] .n b { white-space: nowrap; }
   .dg-dmc .dg-note { justify-self: stretch; margin-top: 0; white-space: normal; text-align: left; border-radius: 14px; }
   .dg-dns { grid-template-columns: 1fr 1fr; grid-template-areas: "ph wg" "bl pi" "nt up"; row-gap: 36px; }
-  .dg-club { grid-template-columns: 1fr 1fr; grid-template-areas: "gh dp" "db ng" "ad nt"; row-gap: 36px; }
-  .dg-plat { grid-template-columns: 1fr 1fr; grid-template-areas: "pf ed" "db ap" "ob ci"; row-gap: 36px; }
+  .dg-club .grp-lane, .dg-plat .grp-lane { grid-template-columns: 1fr 1fr; gap: 20px 18px; }
+  .dg-club .l-code { grid-template-areas: "gh dp"; }
+  .dg-club .l-srv { grid-template-areas: "ad ng" "db ng"; }
+  .dg-club .dg-note { white-space: normal; text-align: left; border-radius: 14px; }
+  .dg-plat .l-req { grid-template-areas: "pf ed" "db ap"; }
+  .dg-plat .l-ops { grid-template-areas: "ob ci"; }
   .dg .n { flex-direction: column; align-items: flex-start; gap: 8px; }
   .dg-mon [data-node="pm"], .dg-mdb [data-node="ms"] { flex-direction: row; align-items: center; }
 }

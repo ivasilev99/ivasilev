@@ -24,7 +24,7 @@
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f5f7f6' : '#0a0e0c');
   })();
 </script>
-<link rel="stylesheet" href="../../site/site.css?v=4ceb3f2a">
+<link rel="stylesheet" href="../../site/site.css?v=c60ae03a">
 <script src="../../site/site.js?v=8825397c" defer></script>
 </head>
 <body>
@@ -122,9 +122,11 @@
         <figcaption><h2>From a Bash check to an SLO panel</h2></figcaption>
         <div class="dg dg-steps dg-sla" data-edges="my>bc,bc>ne,ne>pm,pm>gf" data-edges-narrow="my>bc,bc>ne,ne>pm,pm>gf">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n" data-node="my" data-step="2" style="grid-area:my"><span class="chip"><img src="../../assets/icons/mysql.svg" alt=""></span><span class="t"><b>MySQL</b><small>Behind ProxySQL</small></span></div>
-          <div class="n" data-node="bc" data-step="2" style="grid-area:bc"><span class="chip"><img src="../../assets/icons/bash.svg" alt=""></span><span class="t"><b>Bash collectors</b><small>Uptime checks</small></span></div>
-          <div class="n" data-node="ne" data-step="3" style="grid-area:ne"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>Node exporter</b><small>Textfile collector</small></span></div>
+          <div class="grp grp-lane l-host" data-lane="Database host" style="grid-area:host">
+            <div class="n" data-node="my" data-step="2"><span class="chip"><img src="../../assets/icons/mysql.svg" alt=""></span><span class="t"><b>MySQL</b><small>Behind ProxySQL</small></span></div>
+            <div class="n" data-node="bc" data-step="2"><span class="chip"><img src="../../assets/icons/bash.svg" alt=""></span><span class="t"><b>Bash collectors</b><small>Uptime checks</small></span></div>
+            <div class="n" data-node="ne" data-step="3"><span class="chip"><img src="../../assets/icons/linux-tux.svg" alt=""></span><span class="t"><b>Node exporter</b><small>Textfile collector</small></span></div>
+          </div>
           <div class="n n-hub" data-node="pm" data-step="3" style="grid-area:pm"><span class="chip"><img src="../../assets/icons/prometheus.svg" alt=""></span><span class="t"><b>Prometheus</b><small>Scrapes and stores</small></span></div>
           <div class="n" data-node="gf" data-step="4" style="grid-area:gf"><span class="chip"><img src="../../assets/icons/grafana.svg" alt=""></span><span class="t"><b>Grafana</b><small>SLA and SLO view</small></span></div>
         </div>

@@ -43,17 +43,25 @@ const withSteps = (html, map = {}) => {
   }
   return out;
 };
+/* A dashed, labelled box that groups nodes (a team, a host, a network zone) */
+const lane = (label, cls, area, inner) => `<div class="grp grp-lane ${cls}" data-lane="${label}" style="grid-area:${area}">
+            ${inner.join('\n            ')}
+          </div>`;
 /* A small tag on a node, e.g. the step where a person approves */
 const tag = (text, ic = 'i-users') => `<span class="n-tag">${ico(ic)}${text}</span>`;
 
 const DIAGRAMS = {
   ami: (R) => dg('dg-ami', 'jr>lf,lf>pr,pr>ib,ib>as,as>ck', 'jr>lf,lf>pr,pr>ib,ib>as,as>ck', [
-    node(R, 'jr', 'Jira ticket', 'SM-412', 'jira'),
-    node(R, 'lf', 'Langflow agent', 'Drafts the change', '#i-bot'),
+    lane('Agent', 'l-ag', 'ag', [
+      node(R, 'jr', 'Jira ticket', 'SM-412', 'jira', '', false),
+      node(R, 'lf', 'Langflow agent', 'Drafts the change', '#i-bot', '', false),
+    ]),
     node(R, 'pr', 'Pull request', 'Reviewed by me', 'github', 'n-hub').replace('</div>', `${tag('I approve')}</div>`),
-    node(R, 'ib', 'EC2 Image Builder', 'New AMI, tested', 'aws-ec2'),
-    node(R, 'as', 'ASG refresh', 'In batches', 'aws'),
-    node(R, 'ck', 'Health check', 'up == 1', 'prometheus'),
+    lane('AWS', 'l-aw', 'aw', [
+      node(R, 'ib', 'EC2 Image Builder', 'New AMI, tested', 'aws-ec2', '', false),
+      node(R, 'as', 'ASG refresh', 'In batches', 'aws', '', false),
+      node(R, 'ck', 'Health check', 'up == 1', 'prometheus', '', false),
+    ]),
   ]),
   mdb: (R) => dg('dg-mdb', 'ap>ms,ms>s1,ms>s2,ms>cf', 'ap>ms,ms>cf,ms>s1,ms>s2', [
     node(R, 'ap', 'App servers', 'Clients', '#i-server'),
@@ -63,7 +71,7 @@ const DIAGRAMS = {
     `<div class="n n-shard" data-node="s2" style="grid-area:s2">${chip(R, '#i-db')}<span class="t"><b>Shard 2 <em class="new">new</em></b><small>1,000 qps, 5M+ docs</small><span class="meter" aria-hidden="true"><b style="--w:40%"></b></span></span></div>`,
     `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-key')}x.509 member auth</p>`,
   ]),
-  mig: (R) => dg('dg-mig', 'src>tar,tar>s3,s3>ec2,ec2>db', 'src>tar,tar>s3,s3>ec2,ec2>db', [
+  mig: (R) => dg('dg-mig nv-tile', 'src>tar,tar>s3,s3>ec2,ec2>db', 'src>tar,tar>s3,s3>ec2,ec2>db', [
     node(R, 'src', 'On-prem servers', 'Files with hard links', '#i-server'),
     node(R, 'tar', 'tar chunks', 'Links kept inside', '#i-settings'),
     node(R, 's3', 'Amazon S3', 'Carries the chunks', 'aws-s3', 'n-hub'),
@@ -72,9 +80,11 @@ const DIAGRAMS = {
     `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-key')}S3 alone cannot keep hard links</p>`,
   ]),
   sla: (R) => dg('dg-sla', 'my>bc,bc>ne,ne>pm,pm>gf', 'my>bc,bc>ne,ne>pm,pm>gf', [
-    node(R, 'my', 'MySQL', 'Behind ProxySQL', 'mysql'),
-    node(R, 'bc', 'Bash collectors', 'Uptime checks', 'bash'),
-    node(R, 'ne', 'Node exporter', 'Textfile collector', 'linux-tux'),
+    lane('Database host', 'l-host', 'host', [
+      node(R, 'my', 'MySQL', 'Behind ProxySQL', 'mysql', '', false),
+      node(R, 'bc', 'Bash collectors', 'Uptime checks', 'bash', '', false),
+      node(R, 'ne', 'Node exporter', 'Textfile collector', 'linux-tux', '', false),
+    ]),
     node(R, 'pm', 'Prometheus', 'Scrapes and stores', 'prometheus', 'n-hub'),
     node(R, 'gf', 'Grafana', 'SLA and SLO view', 'grafana'),
   ]),
@@ -96,13 +106,13 @@ const DIAGRAMS = {
     node(R, 'ag', 'Custom agents', 'Patch each host', '#i-bot'),
     node(R, 'db', 'Patch database', 'Status of every host', '#i-db', 'n-hub'),
   ]),
-  ci: (R) => dg('dg-ci', 'gh>rn,rn>ts,ts>dp,dp>sd,sd>rb', 'gh>rn,rn>ts,ts>dp,dp>sd,sd>rb', [
+  ci: (R) => dg('dg-ci nv-term', 'gh>rn,rn>ts,ts>dp,dp>sd,sd>rb', 'gh>rn,rn>ts,ts>dp,dp>sd,sd>rb', [
     node(R, 'gh', 'git push', 'main branch', 'github'),
     node(R, 'rn', 'Self-hosted runner', 'GitHub Actions', 'github-actions', 'n-hub'),
     node(R, 'ts', 'Maven tests', 'Testcontainers', '#i-check'),
     node(R, 'dp', 'Ship the JAR', 'SSH and SCP', '#i-server'),
     node(R, 'sd', 'systemd restart', 'Health check', 'linux-tux'),
-    node(R, 'rb', 'Rollback', 'Previous JAR', '#i-back'),
+    node(R, 'rb', 'Rollback', 'Previous JAR', '#i-back', 'n-dash'),
   ]),
   lab: (R) => dg('dg-lab', 'wan>pf,pf>hp,hp>k8,hp>vw', 'wan>pf,pf>hp,hp>k8,hp>vw', [
     node(R, 'wan', 'Internet', 'Home line', '#i-monitor'),
@@ -113,18 +123,24 @@ const DIAGRAMS = {
     `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-monitor')}Wazuh, Prometheus and Grafana watch it all</p>`,
   ]),
   kio: (R) => dg('dg-kio', 'usb>lg,lg>ks,ks>xr,xr>tm,tm>ok', 'usb>lg,lg>ks,ks>xr,xr>tm,tm>ok', [
-    node(R, 'usb', 'GParted Live USB', 'Kiosk image built in', '#i-usb', 'n-hub'),
-    node(R, 'lg', 'Auto-login', 'Kiosk user', 'linux-tux'),
-    node(R, 'ks', 'Kiosk session', 'One full-screen app', '#i-monitor'),
-    node(R, 'xr', 'xrandr', 'Screen rotated', '#i-monitor'),
-    node(R, 'tm', 'Touch matrix', 'Remapped with xinput', '#i-settings'),
-    node(R, 'ok', 'Touch input', 'Taps line up', '#i-check'),
+    lane('Boot', 'l-boot', 'boot', [
+      node(R, 'usb', 'GParted Live USB', 'Kiosk image built in', '#i-usb', 'n-hub', false),
+      node(R, 'lg', 'Auto-login', 'Kiosk user', 'linux-tux', '', false),
+      node(R, 'ks', 'Kiosk session', 'One full-screen app', '#i-monitor', '', false),
+    ]),
+    lane('Screen', 'l-scr', 'scr', [
+      node(R, 'xr', 'xrandr', 'Screen rotated', '#i-monitor', '', false),
+      node(R, 'tm', 'Touch matrix', 'Remapped with xinput', '#i-settings', '', false),
+      node(R, 'ok', 'Touch input', 'Taps line up', '#i-check', '', false),
+    ]),
   ]),
   vpn: (R) => dg('dg-vpn', 'us>fw,fw>ov,ov>lan', 'us>fw,fw>ov,ov>lan', [
     node(R, 'us', 'Remote staff', 'Own client profile', '#i-monitor'),
-    node(R, 'fw', 'Firewall', 'Only the VPN port', '#i-key'),
-    node(R, 'ov', 'OpenVPN server', 'TLS tunnel', 'openvpn', 'n-hub'),
-    node(R, 'lan', 'Office network', 'Only pushed routes', '#i-server'),
+    lane('Office edge', 'l-off', 'off', [
+      node(R, 'fw', 'Firewall', 'Only the VPN port', '#i-key', '', false),
+      node(R, 'ov', 'OpenVPN server', 'TLS tunnel', 'openvpn', 'n-hub', false),
+      node(R, 'lan', 'Office network', 'Only pushed routes', '#i-server', '', false),
+    ]),
     `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-key')}Own CA: one certificate per user, revoked one by one</p>`,
   ]),
   vbr: (R) => dg('dg-vbr', 'vb>ck,ck>zb,zb>al', 'vb>ck,ck>zb,zb>al', [
@@ -158,20 +174,28 @@ const DIAGRAMS = {
     `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-key')}Split tunnel: only DNS goes home</p>`,
   ]),
   club: (R) => dg('dg-club', 'gh>dp,dp>ng,ad>db,db>ng', 'gh>dp,dp>ng,ad>db,db>ng', [
-    node(R, 'gh', 'GitHub repo', 'Code and history', 'github'),
-    node(R, 'dp', 'deploy.sh', 'Actions runner, rsync', '#i-ship'),
-    node(R, 'ng', 'Nginx', 'Serves the static site', 'nginx', 'n-hub'),
-    node(R, 'ad', 'Admin panel', 'Node.js, localhost only', '#i-settings'),
-    node(R, 'db', 'Content files', 'JSON, backed up, versioned', '#i-db'),
+    lane('Repository', 'l-code', 'b1', [
+      node(R, 'gh', 'GitHub repo', 'Code and history', 'github'),
+      node(R, 'dp', 'deploy.sh', 'Actions runner, rsync', '#i-ship'),
+    ]),
+    lane('My server', 'l-srv', 'b2', [
+      node(R, 'ad', 'Admin panel', 'Node.js, localhost only', '#i-settings'),
+      node(R, 'db', 'Content files', 'JSON, backed up, versioned', '#i-db'),
+      node(R, 'ng', 'Nginx', 'Serves the static site', 'nginx', 'n-hub'),
+    ]),
     `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-server')}Optional: same site on AWS (OpenTofu)</p>`,
   ]),
-  plat: (R) => dg('dg-plat', 'ci>ap,ap>db,pf>ed,ed>ap,ci>ob', 'ci>ap,ap>db,pf>ed,ed>ap,ci>ob', [
-    node(R, 'pf', 'pfSense', 'HAProxy, TLS, VLAN', '#i-key'),
-    node(R, 'ed', 'Caddy edge VM', 'Routes by path', '#i-server'),
-    node(R, 'ap', 'App VM', 'Spring Boot, React, Keycloak', 'linux-tux', 'n-hub'),
-    node(R, 'db', 'Data VM', 'Postgres + pgvector, Redis', '#i-db'),
-    node(R, 'ci', 'GitHub Actions', 'Self-hosted runner', 'github-actions'),
-    node(R, 'ob', 'Monitoring VM', 'Prometheus, Grafana, Loki', 'prometheus'),
+  plat: (R) => dg('dg-plat nv-tile', 'pf>ed,ed>ap,ap>db,ci>ap,ci>ob', 'pf>ed,ed>ap,ap>db,ci>ap,ci>ob', [
+    lane('Request path', 'l-req', 'req', [
+      node(R, 'pf', 'pfSense', 'HAProxy, TLS, VLAN', '#i-key'),
+      node(R, 'ed', 'Caddy edge VM', 'Routes by path', '#i-server'),
+      node(R, 'ap', 'App VM', 'Spring Boot, React, Keycloak', 'linux-tux', 'n-hub'),
+      node(R, 'db', 'Data VM', 'Postgres + pgvector, Redis', '#i-db'),
+    ]),
+    lane('Deploy and watch', 'l-ops', 'ops', [
+      node(R, 'ci', 'GitHub Actions', 'Self-hosted runner', 'github-actions'),
+      node(R, 'ob', 'Monitoring VM', 'Prometheus, Grafana, Loki', 'prometheus'),
+    ]),
   ]),
 };
 

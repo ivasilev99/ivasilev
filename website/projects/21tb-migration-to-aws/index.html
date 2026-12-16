@@ -24,7 +24,7 @@
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f5f7f6' : '#0a0e0c');
   })();
 </script>
-<link rel="stylesheet" href="../../site/site.css?v=4ceb3f2a">
+<link rel="stylesheet" href="../../site/site.css?v=c60ae03a">
 <script src="../../site/site.js?v=8825397c" defer></script>
 </head>
 <body>
@@ -121,7 +121,7 @@
     <article class="case-main">
       <figure class="frame">
         <figcaption><h2>tar keeps the links, S3 carries the chunks</h2></figcaption>
-        <div class="dg dg-steps dg-mig" data-edges="src>tar,tar>s3,s3>ec2,ec2>db" data-edges-narrow="src>tar,tar>s3,s3>ec2,ec2>db">
+        <div class="dg dg-steps dg-mig nv-tile" data-edges="src>tar,tar>s3,s3>ec2,ec2>db" data-edges-narrow="src>tar,tar>s3,s3>ec2,ec2>db">
           <svg class="wires" aria-hidden="true"></svg>
           <div class="n" data-node="src" style="grid-area:src"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>On-prem servers</b><small>Files with hard links</small></span></div>
           <div class="n" data-node="tar" data-step="1" style="grid-area:tar"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>tar chunks</b><small>Links kept inside</small></span></div>

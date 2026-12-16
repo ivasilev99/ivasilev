@@ -24,7 +24,7 @@
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f5f7f6' : '#0a0e0c');
   })();
 </script>
-<link rel="stylesheet" href="../../site/site.css?v=4ceb3f2a">
+<link rel="stylesheet" href="../../site/site.css?v=c60ae03a">
 <script src="../../site/site.js?v=8825397c" defer></script>
 </head>
 <body>
@@ -122,12 +122,16 @@
         <figcaption><h2>Ticket to rollout, with a human in the middle</h2></figcaption>
         <div class="dg dg-steps dg-ami" data-edges="jr>lf,lf>pr,pr>ib,ib>as,as>ck" data-edges-narrow="jr>lf,lf>pr,pr>ib,ib>as,as>ck">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n" data-node="jr" data-step="1" style="grid-area:jr"><span class="chip"><img src="../../assets/icons/jira.svg" alt=""></span><span class="t"><b>Jira ticket</b><small>SM-412</small></span></div>
-          <div class="n" data-node="lf" data-step="2" style="grid-area:lf"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg></span><span class="t"><b>Langflow agent</b><small>Drafts the change</small></span></div>
+          <div class="grp grp-lane l-ag" data-lane="Agent" style="grid-area:ag">
+            <div class="n" data-node="jr" data-step="1"><span class="chip"><img src="../../assets/icons/jira.svg" alt=""></span><span class="t"><b>Jira ticket</b><small>SM-412</small></span></div>
+            <div class="n" data-node="lf" data-step="2"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg></span><span class="t"><b>Langflow agent</b><small>Drafts the change</small></span></div>
+          </div>
           <div class="n n-hub" data-node="pr" data-step="3" style="grid-area:pr"><span class="chip"><img src="../../assets/icons/github.svg" alt=""></span><span class="t"><b>Pull request</b><small>Reviewed by me</small></span><span class="n-tag"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>I approve</span></div>
-          <div class="n" data-node="ib" data-step="4" style="grid-area:ib"><span class="chip"><img src="../../assets/icons/aws-ec2.svg" alt=""></span><span class="t"><b>EC2 Image Builder</b><small>New AMI, tested</small></span></div>
-          <div class="n" data-node="as" data-step="5" style="grid-area:as"><span class="chip"><img src="../../assets/icons/aws.svg" alt=""></span><span class="t"><b>ASG refresh</b><small>In batches</small></span></div>
-          <div class="n" data-node="ck" data-step="6" style="grid-area:ck"><span class="chip"><img src="../../assets/icons/prometheus.svg" alt=""></span><span class="t"><b>Health check</b><small>up == 1</small></span></div>
+          <div class="grp grp-lane l-aw" data-lane="AWS" style="grid-area:aw">
+            <div class="n" data-node="ib" data-step="4"><span class="chip"><img src="../../assets/icons/aws-ec2.svg" alt=""></span><span class="t"><b>EC2 Image Builder</b><small>New AMI, tested</small></span></div>
+            <div class="n" data-node="as" data-step="5"><span class="chip"><img src="../../assets/icons/aws.svg" alt=""></span><span class="t"><b>ASG refresh</b><small>In batches</small></span></div>
+            <div class="n" data-node="ck" data-step="6"><span class="chip"><img src="../../assets/icons/prometheus.svg" alt=""></span><span class="t"><b>Health check</b><small>up == 1</small></span></div>
+          </div>
         </div>
       </figure>
 

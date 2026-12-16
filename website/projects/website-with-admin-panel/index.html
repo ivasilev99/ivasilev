@@ -24,7 +24,7 @@
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f5f7f6' : '#0a0e0c');
   })();
 </script>
-<link rel="stylesheet" href="../../site/site.css?v=4ceb3f2a">
+<link rel="stylesheet" href="../../site/site.css?v=c60ae03a">
 <script src="../../site/site.js?v=8825397c" defer></script>
 </head>
 <body>
@@ -123,11 +123,15 @@
         <figcaption><h2>From the repo and the admin panel to the live site</h2></figcaption>
         <div class="dg dg-steps dg-club" data-edges="gh>dp,dp>ng,ad>db,db>ng" data-edges-narrow="gh>dp,dp>ng,ad>db,db>ng">
           <svg class="wires" aria-hidden="true"></svg>
-          <div class="n" data-node="gh" data-step="1" style="grid-area:gh"><span class="chip"><img src="../../assets/icons/github.svg" alt=""></span><span class="t"><b>GitHub repo</b><small>Code and history</small></span></div>
-          <div class="n" data-node="dp" data-step="2" style="grid-area:dp"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-ship"/></svg></span><span class="t"><b>deploy.sh</b><small>Actions runner, rsync</small></span></div>
-          <div class="n n-hub" data-node="ng" data-step="3" style="grid-area:ng"><span class="chip"><img src="../../assets/icons/nginx.svg" alt=""></span><span class="t"><b>Nginx</b><small>Serves the static site</small></span></div>
-          <div class="n" data-node="ad" data-step="4" style="grid-area:ad"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>Admin panel</b><small>Node.js, localhost only</small></span></div>
-          <div class="n" data-node="db" data-step="5" style="grid-area:db"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Content files</b><small>JSON, backed up, versioned</small></span></div>
+          <div class="grp grp-lane l-code" data-lane="Repository" style="grid-area:b1">
+            <div class="n" data-node="gh" data-step="1" style="grid-area:gh"><span class="chip"><img src="../../assets/icons/github.svg" alt=""></span><span class="t"><b>GitHub repo</b><small>Code and history</small></span></div>
+            <div class="n" data-node="dp" data-step="2" style="grid-area:dp"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-ship"/></svg></span><span class="t"><b>deploy.sh</b><small>Actions runner, rsync</small></span></div>
+          </div>
+          <div class="grp grp-lane l-srv" data-lane="My server" style="grid-area:b2">
+            <div class="n" data-node="ad" data-step="4" style="grid-area:ad"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>Admin panel</b><small>Node.js, localhost only</small></span></div>
+            <div class="n" data-node="db" data-step="5" style="grid-area:db"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><span class="t"><b>Content files</b><small>JSON, backed up, versioned</small></span></div>
+            <div class="n n-hub" data-node="ng" data-step="3" style="grid-area:ng"><span class="chip"><img src="../../assets/icons/nginx.svg" alt=""></span><span class="t"><b>Nginx</b><small>Serves the static site</small></span></div>
+          </div>
           <p class="dg-note" data-node="nt" data-step="7" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg>Optional: same site on AWS (OpenTofu)</p>
         </div>
       </figure>
