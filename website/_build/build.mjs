@@ -1,12 +1,16 @@
 // Builds the static pages. Run: node _build/build.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '..');
 const SYMBOLS = readFileSync(join(HERE, 'symbols.html'), 'utf8').trimEnd();
 const PREVIEWS = JSON.parse(readFileSync(join(HERE, '..', 'assets', 'certs', 'preview', 'manifest.json'), 'utf8'));
+
+const hashOf = (f) => createHash('sha1').update(readFileSync(join(OUT, 'site', f))).digest('hex').slice(0, 8);
+const ASSET_V = { css: hashOf('site.css'), js: hashOf('site.js') };
 
 const EMAIL = 'ivan.st.vasilev@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/ivan-vasilev-6b41721a4';
@@ -102,9 +106,9 @@ const DIAGRAMS = {
   ]),
   lab: (R) => dg('dg-lab', 'wan>pf,pf>hp,hp>k8,hp>vw', 'wan>pf,pf>hp,hp>k8,hp>vw', [
     node(R, 'wan', 'Internet', 'Home line', '#i-monitor'),
-    node(R, 'pf', 'pfSense', 'Firewall, VLANs', '#i-key', 'n-hub'),
+    node(R, 'pf', 'pfSense', 'VLANs, pfBlockerNG', '#i-key', 'n-hub'),
     node(R, 'hp', 'HAProxy', 'ACME certificates', '#i-settings'),
-    node(R, 'k8', 'Kubernetes VMs', 'On Proxmox', '#i-server'),
+    node(R, 'k8', 'Kubernetes VMs', 'Bare-metal Proxmox, Ceph', '#i-server'),
     node(R, 'vw', 'Vaultwarden', 'Self-hosted', '#i-key'),
     `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-monitor')}Wazuh, Prometheus and Grafana watch it all</p>`,
   ]),
@@ -152,6 +156,22 @@ const DIAGRAMS = {
     node(R, 'bl', 'Blocklists', 'Ads, trackers, malware', '#i-ban'),
     node(R, 'up', 'Upstream DNS', 'Allowed names only', '#i-globe'),
     `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-key')}Split tunnel: only DNS goes home</p>`,
+  ]),
+  club: (R) => dg('dg-club', 'gh>dp,dp>ng,ad>db,db>ng', 'gh>dp,dp>ng,ad>db,db>ng', [
+    node(R, 'gh', 'GitHub repo', 'Code and history', 'github'),
+    node(R, 'dp', 'deploy.sh', 'Actions runner, rsync', '#i-ship'),
+    node(R, 'ng', 'Nginx', 'Serves the static site', 'nginx', 'n-hub'),
+    node(R, 'ad', 'Admin panel', 'Node.js, localhost only', '#i-settings'),
+    node(R, 'db', 'Content files', 'JSON, backed up, versioned', '#i-db'),
+    `<p class="dg-note" data-node="nt" style="grid-area:nt">${ico('i-server')}Optional: same site on AWS (OpenTofu)</p>`,
+  ]),
+  plat: (R) => dg('dg-plat', 'ci>ap,ap>db,pf>ed,ed>ap,ci>ob', 'ci>ap,ap>db,pf>ed,ed>ap,ci>ob', [
+    node(R, 'pf', 'pfSense', 'HAProxy, TLS, VLAN', '#i-key'),
+    node(R, 'ed', 'Caddy edge VM', 'Routes by path', '#i-server'),
+    node(R, 'ap', 'App VM', 'Spring Boot, React, Keycloak', 'linux-tux', 'n-hub'),
+    node(R, 'db', 'Data VM', 'Postgres + pgvector, Redis', '#i-db'),
+    node(R, 'ci', 'GitHub Actions', 'Self-hosted runner', 'github-actions'),
+    node(R, 'ob', 'Monitoring VM', 'Prometheus, Grafana, Loki', 'prometheus'),
   ]),
 };
 
@@ -356,15 +376,17 @@ const PROJECTS = [
   },
   {
     slug: 'proxmox-home-lab', title: 'Proxmox and Kubernetes home lab', where: 'Lab', icon: '#i-server', tool: 'Proxmox',
-    short: 'Kubernetes VMs behind pfSense with VLANs, HAProxy and Wazuh.',
-    lead: 'My own small data center: Kubernetes VMs on Proxmox behind pfSense. It is where I try things before I use them at work.',
-    stack: [['Proxmox', '#i-server'], ['Kubernetes', '#i-settings'], ['pfSense', '#i-key'], ['HAProxy', '#i-settings'], ['Wazuh', '#i-key'], ['Grafana', 'grafana']],
+    short: 'Bare-metal Proxmox with Ceph storage, Kubernetes VMs, and a pfSense firewall with VLANs and pfBlockerNG.',
+    lead: 'My own small data center on bare-metal servers: Proxmox with Ceph storage, Kubernetes VMs, and a network split into VLANs behind pfSense. It is where I try things before I use them at work.',
+    stack: [['Proxmox', '#i-server'], ['Ceph', '#i-db'], ['Kubernetes', '#i-settings'], ['pfSense', '#i-key'], ['pfBlockerNG', '#i-ban'], ['HAProxy', '#i-settings'], ['Wazuh', '#i-key'], ['Grafana', 'grafana']],
     diagram: 'lab', caption: 'Segmented, proxied, watched',
-    nodeSteps: { k8: 1, pf: 2, hp: 3, vw: 4, nt: 5 },
+    nodeSteps: { k8: 1, pf: 3, hp: 5, vw: 6, nt: 7 },
     problem: 'Some things are only learned by breaking them, and production is not the place for that.',
     steps: [
-      'Proxmox hosts the VMs, including a small Kubernetes cluster.',
-      'pfSense handles the firewall and splits the network into VLANs.',
+      'Proxmox runs directly on bare-metal servers, with no cloud underneath. It hosts the VMs, including a small Kubernetes cluster.',
+      'Storage is Ceph on RAID-backed disks, so VM disks are shared across the servers and a failed drive does not take a VM down.',
+      'pfSense handles the firewall and splits the network into VLANs. Each VLAN is its own segment, so one machine cannot reach another unless a rule allows it.',
+      'pfBlockerNG blocks known-bad IP addresses and ad, tracker and malware domains for the whole network.',
       'HAProxy routes traffic in, with ACME certificates.',
       'Self-hosted services such as Vaultwarden run behind it.',
       'Wazuh watches security events. Prometheus and Grafana watch everything else.',
@@ -390,6 +412,49 @@ const PROJECTS = [
     ],
     note: ['Why DNS', 'Blocking at DNS stops an ad before it loads, in every app, with no blocker on the phone. A blocked name gets an empty answer, so nothing is downloaded.'],
     result: 'No ads or trackers on my phone on any network, and pages load faster on less mobile data.',
+  },
+  {
+    slug: 'website-with-admin-panel', title: 'Website with its own admin panel', where: 'Lab', icon: '#i-globe', tool: 'Nginx',
+    short: 'A static website deployed from GitHub to my own server, with an admin panel for editing and publishing content.',
+    lead: 'I built a website and an admin panel for it. Content is edited in the panel, and the site is rebuilt and published on my server in seconds.',
+    facts: [['10', 'JSON content files'], ['10-20 s', 'to publish a change'], ['~$20', 'a month on AWS']],
+    stack: [['Astro and Tailwind', '#i-globe'], ['Node.js', '#i-settings'], ['Nginx', 'nginx'], ['GitHub', 'github'], ['GitHub Actions', 'github-actions'], ['WireGuard', 'wireguard'], ['Prometheus', 'prometheus'], ['Grafana', 'grafana'], ['Loki', 'grafana'], ['systemd', 'linux-tux'], ['OpenTofu', '#i-key'], ['AWS EC2', 'aws-ec2']],
+    diagram: 'club', caption: 'From the repo and the admin panel to the live site',
+    nodeSteps: { gh: 1, dp: 2, ng: 3, ad: 4, db: 5, nt: 7 },
+    problem: 'A site has to be fast, and the people who run it need to change its content themselves, without asking a developer every time.',
+    steps: [
+      'Built the site with Astro and Tailwind as plain static pages. The code and its history live in a GitHub repo, and all text, dates and pictures sit in ten JSON content files.',
+      'Wrote a deploy script. My server has no access to GitHub, so rsync sends the source to it, and it runs npm ci and the build there. A self-hosted GitHub Actions runner in my lab runs the script when I push to main.',
+      'The server sits behind pfSense and HAProxy, which end TLS and rate-limit. Nginx serves the finished files with strict security headers and a content security policy. If a build fails, the live site is not touched.',
+      'Built the admin panel in Node.js without a framework. It runs as a hardened systemd service on 127.0.0.1 only, and Nginx proxies /admin/ to it.',
+      'The JSON files are the site\'s database. Every save is checked field by field and kept with a backup, and the last 30 published versions can be restored.',
+      'A deploy merges the repo\'s content with the admin edits, so neither side overwrites the other. Login uses a hashed password, a secure session cookie, a CSRF check on every change and a lock after five wrong tries.',
+      'Wrote an OpenTofu stack for an EC2 server with an Elastic IP, Let\'s Encrypt, shell access over SSM with no SSH port open, and daily disk snapshots, so the site can move to AWS.',
+      'I manage the server over a WireGuard tunnel, so SSH is never open to the internet.',
+      'Prometheus and Grafana watch the server and the site, and Loki collects the Nginx, admin panel and system logs, so errors and slow pages show up in one place.',
+    ],
+    note: ['Why files', 'The content is small and changes a few times a week, so JSON files with backups and versions are simpler and safer than a database server, and the whole site stays portable.'],
+    result: 'Content is changed by non-developers in minutes, and I ship code changes with one push. The same setup can move to AWS for about $20 a month.',
+  },
+  {
+    slug: 'self-hosted-app-platform', title: 'Self-hosted web and mobile app platform', wip: true, where: 'Lab', icon: 'github-actions', tool: 'Spring Boot',
+    short: 'A Java, React and mobile app on five Proxmox VMs, deployed by a self-hosted GitHub Actions runner and watched with Prometheus, Grafana and Loki.',
+    lead: 'A full application platform on my own servers: a Java API, a React web app, a mobile app, a vector database and single sign-on, on five Proxmox VMs. One self-hosted runner deploys every service.',
+    facts: [['5', 'VMs on Proxmox'], ['13', 'GitHub Actions workflows'], ['20 days', 'of logs in Loki']],
+    stack: [['Java 21 and Spring Boot', '#i-settings'], ['React and TypeScript', '#i-globe'], ['React Native and Expo', '#i-phone'], ['PostgreSQL and pgvector', '#i-db'], ['Redis', '#i-db'], ['Keycloak', '#i-key'], ['Docker Compose', 'docker'], ['GitHub Actions', 'github-actions'], ['Prometheus', 'prometheus'], ['Grafana and Loki', 'grafana'], ['Ceph', '#i-db']],
+    diagram: 'plat', caption: 'From the internet to the data, and who watches it',
+    nodeSteps: { pf: 1, ed: 2, ap: 3, db: 4, ci: 5, ob: 6 },
+    problem: 'A real application needs more than code: a safe network, login, a database, deploys that are the same every time, and a way to see when something breaks. I wanted to run all of it myself, end to end.',
+    steps: [
+      'Cloned five VMs from one cloud-init template on Proxmox: edge, app, data, AI and monitoring. Only the edge VM is reachable from the internet. The others sit on an internal VLAN behind pfSense, where HAProxy and ACME handle HTTPS.',
+      'Caddy on the edge VM routes each path to its service: API, login, images, admin panel and the web app. It also sets the cache headers, so a deploy never leaves a stale page in the browser.',
+      'The API is Java 21 and Spring Boot. The web app is a React and TypeScript PWA built with Vite, the mobile app is React Native with Expo, and Keycloak handles login over OpenID Connect with PKCE. A small AI service calls a hosted LLM API for embeddings and suggestions.',
+      'PostgreSQL with pgvector and Redis run in Docker Compose, with the Postgres data on a separate Ceph-backed disk. Flyway versions every schema change, and an S3-compatible object store keeps the uploaded images.',
+      'One self-hosted GitHub Actions runner deploys everything over SSH, with one workflow per service. Runs queue instead of racing, the previous jar is kept for a quick rollback, and the SSH key is deleted at the end of every job.',
+      'Every VM runs node_exporter and Grafana Alloy. Prometheus scrapes the metrics and probes each service\'s health endpoint, and Loki keeps the logs from the journal, files and Docker containers, with dashboards in Grafana.',
+    ],
+    note: ['One source of truth', 'All host addresses live in a single file that every workflow loads, so adding or moving a VM is a one-line change.'],
+    result: 'A complete application runs on hardware I control, and a push to main reaches production the same way every time, with metrics and logs to check afterwards.',
   },
 ];
 const bySlug = Object.fromEntries(PROJECTS.map((p) => [p.slug, p]));
@@ -488,8 +553,8 @@ function page({ R, active, title, desc, body, ogTitle }) {
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f5f7f6' : '#0a0e0c');
   })();
 </script>
-<link rel="stylesheet" href="${R}site/site.css">
-<script src="${R}site/site.js" defer></script>
+<link rel="stylesheet" href="${R}site/site.css?v=${ASSET_V.css}">
+<script src="${R}site/site.js?v=${ASSET_V.js}" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -552,7 +617,8 @@ ${body}
 }
 
 const whereTag = (w) => `<span class="where where-${w.toLowerCase()}" title="Company">${ico(w === 'Lab' ? 'i-server' : 'i-building')}${w === 'Lab' ? 'Home lab' : w}</span>`;
-const projTag = (R, p) => `<a class="tag" href="${R}projects/${p.slug}/">${chip(R, p.icon)}${esc(p.title)}</a>`;
+const wipBadge = (p) => (p.wip ? '<span class="wip">In progress</span>' : '');
+const projTag = (R, p) => `<a class="tag" href="${R}projects/${p.slug}/">${chip(R, p.icon)}${esc(p.title)}${wipBadge(p)}</a>`;
 const pageHead = (h1, lead, extra = '') => `  <header class="page-head wrap">
     <h1>${h1}</h1>
     <p class="lead">${lead}</p>${extra}
@@ -655,7 +721,7 @@ ${SKILLS.map(([k, v]) => `      <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n
   <section class="section wrap" aria-labelledby="more-h">
     <h2 id="more-h" class="sr">More about my work</h2>
     <ul class="go">
-      <li><a href="projects/"><b>Projects</b><span>Thirteen projects and how I built each one</span>${ico('i-arrow')}</a></li>
+      <li><a href="projects/"><b>Projects</b><span>Fifteen projects and how I built each one</span>${ico('i-arrow')}</a></li>
       <li><a href="experience/"><b>Experience</b><span>5+ years of experience, and what I owned in each role</span>${ico('i-arrow')}</a></li>
       <li><a href="education/"><b>Education</b><span>Certificates, school and what I am learning now</span>${ico('i-arrow')}</a></li>
     </ul>
@@ -673,10 +739,10 @@ function projectsIndex() {
   const R = '../';
   const rows = PROJECTS.map((p) => `      <li><a class="proj" href="${p.slug}/">
         ${chip(R, p.icon, 'chip-lg')}
-        <div class="proj-main"><h2>${esc(p.title)}</h2><p>${esc(p.short)}</p></div>
+        <div class="proj-main"><h2>${esc(p.title)}${wipBadge(p)}</h2><p>${esc(p.short)}</p></div>
         <span class="proj-tool">${p.tool}</span>${whereTag(p.where)}${ico('i-arrow', 'go-ico')}
       </a></li>`).join('\n');
-  const body = pageHead('Projects', 'Seven from PROS, one from Radioactive, two from Helpdesk Bulgaria and three from my home lab. Each page shows how the system fits together and how I built it.') + `
+  const body = pageHead('Projects', 'Seven from PROS, one from Radioactive, two from Helpdesk Bulgaria and five from my home lab. Each page shows how the system fits together and how I built it.') + `
   <section class="wrap page-body" aria-label="All projects">
     <div class="proj-head" aria-hidden="true"><span>Project</span><span>Main tool</span><span>Company</span></div>
     <ol class="projects">
@@ -684,7 +750,7 @@ ${rows}
     </ol>
   </section>
 `;
-  return page({ R, active: 'projects', title: 'Projects: Ivan Vasilev', desc: 'MongoDB sharding, a Docker Compose MongoDB test cluster, a database move to AWS, AI-assisted AMI rollouts, monitoring, patching, Veeam backup monitoring, a Linux kiosk, OpenVPN, Pi-hole ad blocking over WireGuard and home-lab projects by Ivan Vasilev.', body });
+  return page({ R, active: 'projects', title: 'Projects: Ivan Vasilev', desc: 'MongoDB sharding, a Docker Compose MongoDB test cluster, a database move to AWS, AI-assisted AMI rollouts, monitoring, patching, Veeam backup monitoring, a Linux kiosk, OpenVPN, Pi-hole ad blocking over WireGuard, a website with its own admin panel, a self-hosted web and mobile app platform and home-lab projects by Ivan Vasilev.', body });
 }
 
 /* ---------- Project detail ---------- */
@@ -697,7 +763,7 @@ function projectPage(p, i) {
   const facts = p.facts ? `\n    <ul class="facts">${p.facts.map(([b, t]) => `<li><b>${b}</b> ${t}</li>`).join('')}</ul>` : '';
   const body = `  <header class="page-head wrap">
     <a class="crumb" href="../">${ico('i-back')}All projects</a>
-    <h1>${esc(p.title)}</h1>
+    <h1>${esc(p.title)}</h1>${p.wip ? '\n    <p class="wip wip-lg">In progress</p>' : ''}
     <p class="lead">${esc(p.lead)}</p>${facts}
   </header>
 

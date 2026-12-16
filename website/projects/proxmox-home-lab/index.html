@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Proxmox and Kubernetes home lab: Ivan Vasilev</title>
-<meta name="description" content="My own small data center: Kubernetes VMs on Proxmox behind pfSense. It is where I try things before I use them at work.">
+<meta name="description" content="My own small data center on bare-metal servers: Proxmox with Ceph storage, Kubernetes VMs, and a network split into VLANs behind pfSense. It is where I try things before I use them at work.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Proxmox and Kubernetes home lab: Ivan Vasilev">
-<meta property="og:description" content="My own small data center: Kubernetes VMs on Proxmox behind pfSense. It is where I try things before I use them at work.">
+<meta property="og:description" content="My own small data center on bare-metal servers: Proxmox with Ceph storage, Kubernetes VMs, and a network split into VLANs behind pfSense. It is where I try things before I use them at work.">
 <meta property="og:image" content="../../share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0e0c">
@@ -24,8 +24,8 @@
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f5f7f6' : '#0a0e0c');
   })();
 </script>
-<link rel="stylesheet" href="../../site/site.css">
-<script src="../../site/site.js" defer></script>
+<link rel="stylesheet" href="../../site/site.css?v=4ceb3f2a">
+<script src="../../site/site.js?v=8825397c" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -105,7 +105,7 @@
   <header class="page-head wrap">
     <a class="crumb" href="../"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>All projects</a>
     <h1>Proxmox and Kubernetes home lab</h1>
-    <p class="lead">My own small data center: Kubernetes VMs on Proxmox behind pfSense. It is where I try things before I use them at work.</p>
+    <p class="lead">My own small data center on bare-metal servers: Proxmox with Ceph storage, Kubernetes VMs, and a network split into VLANs behind pfSense. It is where I try things before I use them at work.</p>
   </header>
 
   <div class="case wrap">
@@ -113,7 +113,7 @@
       <dl>
         <div><dt>Where</dt><dd>My home lab</dd></div>
         <div><dt>Role</dt><dd>Personal project</dd></div>
-        <div><dt>Stack</dt><dd><ul class="stack"><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span>Proxmox</li><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span>Kubernetes</li><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>pfSense</li><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span>HAProxy</li><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>Wazuh</li><li><span class="chip"><img src="../../assets/icons/grafana.svg" alt=""></span>Grafana</li></ul></dd></div>
+        <div><dt>Stack</dt><dd><ul class="stack"><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span>Proxmox</li><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span>Ceph</li><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span>Kubernetes</li><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>pfSense</li><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-ban"/></svg></span>pfBlockerNG</li><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span>HAProxy</li><li><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>Wazuh</li><li><span class="chip"><img src="../../assets/icons/grafana.svg" alt=""></span>Grafana</li></ul></dd></div>
       </dl>
     </aside>
 
@@ -123,11 +123,11 @@
         <div class="dg dg-steps dg-lab" data-edges="wan>pf,pf>hp,hp>k8,hp>vw" data-edges-narrow="wan>pf,pf>hp,hp>k8,hp>vw">
           <svg class="wires" aria-hidden="true"></svg>
           <div class="n" data-node="wan" style="grid-area:wan"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="t"><b>Internet</b><small>Home line</small></span></div>
-          <div class="n n-hub" data-node="pf" data-step="2" style="grid-area:pf"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><span class="t"><b>pfSense</b><small>Firewall, VLANs</small></span></div>
-          <div class="n" data-node="hp" data-step="3" style="grid-area:hp"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>HAProxy</b><small>ACME certificates</small></span></div>
-          <div class="n" data-node="k8" data-step="1" style="grid-area:k8"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>Kubernetes VMs</b><small>On Proxmox</small></span></div>
-          <div class="n" data-node="vw" data-step="4" style="grid-area:vw"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><span class="t"><b>Vaultwarden</b><small>Self-hosted</small></span></div>
-          <p class="dg-note" data-node="nt" data-step="5" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg>Wazuh, Prometheus and Grafana watch it all</p>
+          <div class="n n-hub" data-node="pf" data-step="3" style="grid-area:pf"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><span class="t"><b>pfSense</b><small>VLANs, pfBlockerNG</small></span></div>
+          <div class="n" data-node="hp" data-step="5" style="grid-area:hp"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="t"><b>HAProxy</b><small>ACME certificates</small></span></div>
+          <div class="n" data-node="k8" data-step="1" style="grid-area:k8"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span><span class="t"><b>Kubernetes VMs</b><small>Bare-metal Proxmox, Ceph</small></span></div>
+          <div class="n" data-node="vw" data-step="6" style="grid-area:vw"><span class="chip chip-ink"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><span class="t"><b>Vaultwarden</b><small>Self-hosted</small></span></div>
+          <p class="dg-note" data-node="nt" data-step="7" style="grid-area:nt"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg>Wazuh, Prometheus and Grafana watch it all</p>
         </div>
       </figure>
 
@@ -139,11 +139,13 @@
       <section aria-labelledby="how-h">
         <h2 id="how-h">How I did it</h2>
         <ol class="steps">
-          <li data-step="1">Proxmox hosts the VMs, including a small Kubernetes cluster.</li>
-          <li data-step="2">pfSense handles the firewall and splits the network into VLANs.</li>
-          <li data-step="3">HAProxy routes traffic in, with ACME certificates.</li>
-          <li data-step="4">Self-hosted services such as Vaultwarden run behind it.</li>
-          <li data-step="5">Wazuh watches security events. Prometheus and Grafana watch everything else.</li>
+          <li data-step="1">Proxmox runs directly on bare-metal servers, with no cloud underneath. It hosts the VMs, including a small Kubernetes cluster.</li>
+          <li data-step="2">Storage is Ceph on RAID-backed disks, so VM disks are shared across the servers and a failed drive does not take a VM down.</li>
+          <li data-step="3">pfSense handles the firewall and splits the network into VLANs. Each VLAN is its own segment, so one machine cannot reach another unless a rule allows it.</li>
+          <li data-step="4">pfBlockerNG blocks known-bad IP addresses and ad, tracker and malware domains for the whole network.</li>
+          <li data-step="5">HAProxy routes traffic in, with ACME certificates.</li>
+          <li data-step="6">Self-hosted services such as Vaultwarden run behind it.</li>
+          <li data-step="7">Wazuh watches security events. Prometheus and Grafana watch everything else.</li>
         </ol>
       </section>
 

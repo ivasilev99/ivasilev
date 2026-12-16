@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects: Ivan Vasilev</title>
-<meta name="description" content="MongoDB sharding, a Docker Compose MongoDB test cluster, a database move to AWS, AI-assisted AMI rollouts, monitoring, patching, Veeam backup monitoring, a Linux kiosk, OpenVPN, Pi-hole ad blocking over WireGuard and home-lab projects by Ivan Vasilev.">
+<meta name="description" content="MongoDB sharding, a Docker Compose MongoDB test cluster, a database move to AWS, AI-assisted AMI rollouts, monitoring, patching, Veeam backup monitoring, a Linux kiosk, OpenVPN, Pi-hole ad blocking over WireGuard, a website with its own admin panel, a self-hosted web and mobile app platform and home-lab projects by Ivan Vasilev.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projects: Ivan Vasilev">
-<meta property="og:description" content="MongoDB sharding, a Docker Compose MongoDB test cluster, a database move to AWS, AI-assisted AMI rollouts, monitoring, patching, Veeam backup monitoring, a Linux kiosk, OpenVPN, Pi-hole ad blocking over WireGuard and home-lab projects by Ivan Vasilev.">
+<meta property="og:description" content="MongoDB sharding, a Docker Compose MongoDB test cluster, a database move to AWS, AI-assisted AMI rollouts, monitoring, patching, Veeam backup monitoring, a Linux kiosk, OpenVPN, Pi-hole ad blocking over WireGuard, a website with its own admin panel, a self-hosted web and mobile app platform and home-lab projects by Ivan Vasilev.">
 <meta property="og:image" content="../share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0e0c">
@@ -24,8 +24,8 @@
     document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#f5f7f6' : '#0a0e0c');
   })();
 </script>
-<link rel="stylesheet" href="../site/site.css">
-<script src="../site/site.js" defer></script>
+<link rel="stylesheet" href="../site/site.css?v=4ceb3f2a">
+<script src="../site/site.js?v=8825397c" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -104,7 +104,7 @@
 <main id="main">
   <header class="page-head wrap">
     <h1>Projects</h1>
-    <p class="lead">Seven from PROS, one from Radioactive, two from Helpdesk Bulgaria and three from my home lab. Each page shows how the system fits together and how I built it.</p>
+    <p class="lead">Seven from PROS, one from Radioactive, two from Helpdesk Bulgaria and five from my home lab. Each page shows how the system fits together and how I built it.</p>
   </header>
 
   <section class="wrap page-body" aria-label="All projects">
@@ -167,13 +167,23 @@
       </a></li>
       <li><a class="proj" href="proxmox-home-lab/">
         <span class="chip chip-ink chip-lg"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span>
-        <div class="proj-main"><h2>Proxmox and Kubernetes home lab</h2><p>Kubernetes VMs behind pfSense with VLANs, HAProxy and Wazuh.</p></div>
+        <div class="proj-main"><h2>Proxmox and Kubernetes home lab</h2><p>Bare-metal Proxmox with Ceph storage, Kubernetes VMs, and a pfSense firewall with VLANs and pfBlockerNG.</p></div>
         <span class="proj-tool">Proxmox</span><span class="where where-lab" title="Company"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg>Home lab</span><svg class="ico go-ico" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a></li>
       <li><a class="proj" href="pihole-wireguard-ad-blocking/">
         <span class="chip chip-lg"><img src="../assets/icons/pihole.svg" alt=""></span>
         <div class="proj-main"><h2>Pi-hole ad blocking over WireGuard</h2><p>Ads and trackers blocked on my phone on any network, through a WireGuard tunnel to my own DNS.</p></div>
         <span class="proj-tool">Pi-hole</span><span class="where where-lab" title="Company"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg>Home lab</span><svg class="ico go-ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a></li>
+      <li><a class="proj" href="website-with-admin-panel/">
+        <span class="chip chip-ink chip-lg"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <div class="proj-main"><h2>Website with its own admin panel</h2><p>A static website deployed from GitHub to my own server, with an admin panel for editing and publishing content.</p></div>
+        <span class="proj-tool">Nginx</span><span class="where where-lab" title="Company"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg>Home lab</span><svg class="ico go-ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a></li>
+      <li><a class="proj" href="self-hosted-app-platform/">
+        <span class="chip chip-lg"><img src="../assets/icons/github-actions.svg" alt=""></span>
+        <div class="proj-main"><h2>Self-hosted web and mobile app platform<span class="wip">In progress</span></h2><p>A Java, React and mobile app on five Proxmox VMs, deployed by a self-hosted GitHub Actions runner and watched with Prometheus, Grafana and Loki.</p></div>
+        <span class="proj-tool">Spring Boot</span><span class="where where-lab" title="Company"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg>Home lab</span><svg class="ico go-ico" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a></li>
     </ol>
   </section>
